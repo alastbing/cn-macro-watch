@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cn-macro-watch · 中文宏观数据监控</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--red:#f85149;--green:#3fb950}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:24px;margin:8px 0 4px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .sub a{color:var(--accent);text-decoration:none}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+  .card h2{font-size:16px;margin:0 0 4px}
+  .big{font-size:40px;font-weight:700;margin:8px 0 2px}
+  .big small{font-size:16px;color:var(--muted);font-weight:400}
+  .meta{color:var(--muted);font-size:13px;line-height:1.7}
+  .down{color:var(--red)} .up{color:var(--green)}
+  canvas{width:100%;height:280px;display:block;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .ind{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .ind .name{font-size:14px;font-weight:600}
+  .ind .val{font-size:22px;font-weight:700;margin:6px 0 2px}
+  .ind .note{color:var(--muted);font-size:12px;line-height:1.6}
+  .alert{border-color:var(--red)}
+  .badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;background:var(--red);color:#fff;vertical-align:2px;margin-left:6px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:500}
+  .foot{color:var(--muted);font-size:12px;line-height:1.8;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>cn-macro-watch</h1>
+  <div class="sub">中文宏观数据监控：关键指标发布值 vs 市场预期，偏离阈值告警。源码与数据见 <a href="https://github.com/alastbing/cn-macro-watch">GitHub 仓库</a>。</div>
+
+  <div class="card">
+    <h2>中小微季度营业额</h2>
+    <div class="meta">中国小微经营者平均季度营业收入 · 北京大学企业大数据研究中心等《中国小微经营者调查》</div>
+    <div class="big" id="sme-big">—</div>
+    <div class="meta" id="sme-meta"></div>
+    <canvas id="sme-chart" width="1800" height="560"></canvas>
+    <div class="meta" id="sme-notes"></div>
+  </div>
+
+  <div class="card">
+    <h2>最新发布</h2>
+    <div class="grid" id="cards" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>时间线</h2>
+    <table><thead><tr><th>周期</th><th>指标</th><th>实际</th><th>预期</th><th>偏离</th><th>备注</th></tr></thead>
+    <tbody id="timeline"></tbody></table>
+  </div>
+
+  <div class="foot">数据口径：居民贷款单月值由央行累计值相减得出；预期值注明来源；告警阈值默认实际偏离预期 ±30%。本页数据直接读取仓库 data/ 下的 JSON，仓库更新后自动同步。</div>
+</div>
+
+<script>
+const NAMES={social_financing:"社会融资规模增量",new_yuan_loans:"新增人民币贷款",household_loans_monthly:"居民贷款单月增减",m2_yoy:"M2 同比",phone_shipments:"国内手机出货量",sme_quarterly_revenue:"中小微季度营业额"};
+const UNITS={social_financing:"万亿元",new_yuan_loans:"亿元",household_loans_monthly:"亿元",m2_yoy:"%",phone_shipments:"万部",sme_quarterly_revenue:"万元/季度"};
+
+async function loadJSON(p){const r=await fetch(p);if(!r.ok)throw new Error(p+" "+r.status);return r.json();}
+
+function drawChart(series){
+  const cv=document.getElementById("sme-chart"),ctx=cv.getContext("2d");
+  const W=cv.width,H=cv.height,padL=90,padR=30,padT=50,padB=70;
+  const vals=series.map(s=>s.avg_revenue_wan);
+  const max=Math.max(...vals)*1.12,min=Math.min(...vals)*0.82;
+  const x=i=>padL+(W-padL-padR)*i/(series.length-1);
+  const y=v=>padT+(H-padT-padB)*(1-(v-min)/(max-min));
+  ctx.strokeStyle="#30363d";ctx.fillStyle="#8b949e";ctx.font="24px sans-serif";ctx.lineWidth=1;
+  for(let g=0;g<=4;g++){const v=min+(max-min)*g/4,yy=y(v);
+    ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(W-padR,yy);ctx.stroke();
+    ctx.fillText(v.toFixed(0),30,yy+8);}
+  ctx.beginPath();ctx.strokeStyle="#58a6ff";ctx.lineWidth=4;
+  series.forEach((s,i)=>{i?ctx.lineTo(x(i),y(s.avg_revenue_wan)):ctx.moveTo(x(i),y(s.avg_revenue_wan));});
+  ctx.stroke();
+  ctx.lineTo(x(series.length-1),H-padB);ctx.lineTo(x(0),H-padB);ctx.closePath();
+  ctx.fillStyle="rgba(88,166,255,.14)";ctx.fill();
+  series.forEach((s,i)=>{
+    ctx.beginPath();ctx.fillStyle="#58a6ff";ctx.arc(x(i),y(s.avg_revenue_wan),6,0,7);ctx.fill();
+    if(i%4===0||i===series.length-1){ctx.fillStyle="#8b949e";ctx.font="22px sans-serif";
+      ctx.fillText(s.quarter,x(i)-42,H-24);}
+  });
+  const peak=series.reduce((a,b)=>b.avg_revenue_wan>a.avg_revenue_wan?b:a);
+  const last=series[series.length-1];
+  ctx.fillStyle="#e6edf3";ctx.font="bold 26px sans-serif";
+  ctx.fillText("最高 "+peak.quarter+" "+peak.avg_revenue_wan+"万",x(series.indexOf(peak))-110,y(peak.avg_revenue_wan)-24);
+  ctx.fillStyle="#f85149";
+  ctx.fillText(last.avg_revenue_wan+"万",x(series.length-1)-70,y(last.avg_revenue_wan)-24);
+}
+
+(async()=>{
+  try{
+    const sme=await loadJSON("data/sme_quarterly_revenue.json");
+    const s=sme.series,last=s[s.length-1],prev=s[s.length-2];
+    const q3_2023=s.find(d=>d.quarter==="2023Q3");
+    const qoq=((last.avg_revenue_wan-prev.avg_revenue_wan)/prev.avg_revenue_wan*100).toFixed(1);
+    const cum=((last.avg_revenue_wan-q3_2023.avg_revenue_wan)/q3_2023.avg_revenue_wan*100).toFixed(0);
+    document.getElementById("sme-big").innerHTML=last.avg_revenue_wan+' <small>万元 · '+last.quarter+'</small>';
+    document.getElementById("sme-meta").innerHTML=
+      '环比 <span class="'+(qoq>=0?"up":"down")+'">'+(qoq>=0?"+":"")+qoq+'%</span>（上季 '+prev.avg_revenue_wan+' 万元） · 较 2023Q3 的 '+q3_2023.avg_revenue_wan+' 万元累计 <span class="down">'+cum+'%</span> · 系列最高 2023Q4 14.7 万元';
+    drawChart(s);
+    document.getElementById("sme-notes").textContent="口径注记："+sme.notes.join(" ");
+  }catch(e){document.getElementById("sme-meta").textContent="数据加载失败："+e.message;}
+
+  try{
+    const tl=await loadJSON("data/timeline.json");
+    document.getElementById("cards").innerHTML=tl.map(e=>
+      '<div class="ind'+(e.alert?" alert":"")+'"><div class="name">'+(NAMES[e.indicator]||e.indicator)+
+      (e.alert?'<span class="badge">ALERT</span>':"")+'</div><div class="val">'+e.actual+
+      ' <span style="font-size:13px;color:var(--muted)">'+(UNITS[e.indicator]||"")+'</span></div>'+
+      '<div class="note">'+e.period+(e.deviation_pct!==null?' · 偏离预期 '+(e.deviation_pct>0?"+":"")+e.deviation_pct+"%":"")+
+      (e.note?"<br>"+e.note:"")+"</div></div>").join("");
+    document.getElementById("timeline").innerHTML=tl.map(e=>
+      "<tr><td>"+e.period+"</td><td>"+(NAMES[e.indicator]||e.indicator)+(e.alert?'<span class="badge">ALERT</span>':"")+
+      "</td><td>"+e.actual+" "+(UNITS[e.indicator]||"")+"</td><td>"+
+      (e.expected!==null?e.expected+(e.expected_source?"（"+e.expected_source+"）":""):"—")+"</td><td>"+
+      (e.deviation_pct!==null?(e.deviation_pct>0?"+":"")+e.deviation_pct+"%":"—")+"</td><td>"+(e.note||"")+"</td></tr>").join("");
+  }catch(e){document.getElementById("timeline").innerHTML="<tr><td>数据加载失败："+e.message+"</td></tr>";}
+})();
+</script>
+</body>
+</html>
