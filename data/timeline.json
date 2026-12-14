@@ -1,1 +1,62 @@
-[{"actual":1.6,"alert":false,"deviation_pct":-16.9,"expected":1.925,"expected_source":"机构调研","indicator":"social_financing","note":"社融存量 470.67 万亿元，同比 +7.0%","period":"2026-11"},{"actual":2200.0,"alert":true,"deviation_pct":51.7,"expected":1450.0,"expected_source":"路透调查","indicator":"new_yuan_loans","note":"调查区间 500–3000 亿元，实际偏上但未出界；去年同期 3900 亿元","period":"2026-11"},{"actual":-3400.0,"alert":false,"deviation_pct":null,"expected":null,"expected_source":null,"indicator":"household_loans_monthly","note":"短期约 -2300 亿元，中长期 -1157 亿元；前 11 月累计减少 1.8 万亿元","period":"2026-11"},{"actual":7.1,"alert":false,"deviation_pct":0.7,"expected":7.05,"expected_source":"机构调研","indicator":"m2_yoy","note":"M2 余额 361.04 万亿元","period":"2026-11"},{"actual":2090.3,"alert":false,"deviation_pct":null,"expected":null,"expected_source":null,"indicator":"phone_shipments","note":"同比 -30.7%，5G 占比 92.2%；前 11 月累计 2.39 亿部，同比 -15.2%","period":"2026-11"}]
+[
+  {
+    "indicator": "sme_quarterly_revenue",
+    "period": "2026Q3",
+    "actual": 9.3,
+    "expected": null,
+    "expected_source": null,
+    "note": "较2023Q3的14.2万元累计降约35%；较2026Q2低点8.6万元环比回升8.2%；系列最高2023Q4 14.7万元；下份季报约2027年1月底",
+    "deviation_pct": null,
+    "alert": false
+  },
+  {
+    "actual": 1.6,
+    "alert": false,
+    "deviation_pct": -16.9,
+    "expected": 1.925,
+    "expected_source": "机构调研",
+    "indicator": "social_financing",
+    "note": "社融存量 470.67 万亿元，同比 +7.0%",
+    "period": "2026-11"
+  },
+  {
+    "actual": 2090.3,
+    "alert": false,
+    "deviation_pct": null,
+    "expected": null,
+    "expected_source": null,
+    "indicator": "phone_shipments",
+    "note": "同比 -30.7%，5G 占比 92.2%；前 11 月累计 2.39 亿部，同比 -15.2%",
+    "period": "2026-11"
+  },
+  {
+    "actual": 2200.0,
+    "alert": true,
+    "deviation_pct": 51.7,
+    "expected": 1450.0,
+    "expected_source": "路透调查",
+    "indicator": "new_yuan_loans",
+    "note": "调查区间 500–3000 亿元，实际偏上但未出界；去年同期 3900 亿元",
+    "period": "2026-11"
+  },
+  {
+    "actual": 7.1,
+    "alert": false,
+    "deviation_pct": 0.7,
+    "expected": 7.05,
+    "expected_source": "机构调研",
+    "indicator": "m2_yoy",
+    "note": "M2 余额 361.04 万亿元",
+    "period": "2026-11"
+  },
+  {
+    "actual": -3400.0,
+    "alert": false,
+    "deviation_pct": null,
+    "expected": null,
+    "expected_source": null,
+    "indicator": "household_loans_monthly",
+    "note": "短期约 -2300 亿元，中长期 -1157 亿元；前 11 月累计减少 1.8 万亿元",
+    "period": "2026-11"
+  }
+]

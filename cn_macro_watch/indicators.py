@@ -65,6 +65,14 @@ INDICATORS = {
         "alert_threshold_pct": None,
         "note": "与首席调研预期对照，偏离以百分点计",
     },
+    "sme_quarterly_revenue": {
+        "name": "中小微季度营业额（小微经营者平均季度营业收入）",
+        "agency": "北京大学企业大数据研究中心等《中国小微经营者调查》",
+        "frequency": "quarterly",
+        "unit": "万元/季度",
+        "alert_threshold_pct": None,
+        "note": "全序列见 data/sme_quarterly_revenue.json（2020Q4–2026Q3 共 24 个季度）；口径差异在数据文件 notes 中注明",
+    },
     "fx_reserves": {
         "name": "外汇储备",
         "agency": "国家外汇管理局",

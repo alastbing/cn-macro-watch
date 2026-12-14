@@ -23,6 +23,7 @@ A monitoring tool for Chinese macro indicators: tracks released values against m
 | 财政收入/支出、土地出让收入、税收 | 财政部 | 月 | 累计口径，同比 |
 | 国内手机出货量 | 信通院 | 月 | 消费弱信号之一 |
 | 社零/工业增加值/固定资产投资 | 统计局 | 月 | vs 首席调研预期 |
+| 中小微季度营业额 | 北大《中国小微经营者调查》 | 季 | 小微经营者平均季度营业收入，2020Q4–2026Q3 全序列在 `data/sme_quarterly_revenue.json` |
 | 外汇储备 | 外汇局 | 月 | |
 
 ## 用法 / Usage
