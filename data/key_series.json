@@ -1,692 +1,410 @@
 {
-  "generated_at": "2026-12-15",
-  "purpose": "cn-macro-watch 重点数据监控历史序列草稿（与 space-14 看板口径一致）",
+  "note": "与中美经济数据看板space-14重点数据监控完全一致：横轴时间维度与图型逐项镜像看板，不得改成逐月折线。财政四项为2018-2026年度柱（2026为当年累计未满年度柱，每月新数据只更新当年柱）；京沪一图双线4-10月起每月向右延长；手机月度柱滚动延长。",
   "indicators": [
     {
-      "id": "shanghai_retail_sales",
-      "name": "上海社会消费品零售总额（单月）",
-      "unit": "亿元",
-      "source": "上海市统计局月度发布",
-      "notes": "单月同比为看板主序列；1-2月为合并发布无单月拆分；2026年起按产业活动单位在地统计口径。4-10月七连负与看板一致，无冲突。",
+      "id": "jinghu_retail_sales",
+      "name": "京沪社零（单月同比）",
+      "unit": "%",
+      "chart": "dual_line",
+      "source": "上海市统计局/北京市统计局月度发布；北京单月同比官方未逐月公布，仅9月+10.3%、10月-12.08%两点，不补算不估算",
+      "notes": "上海2026年4-10月七连负；北京其余月份官方未公布单月同比，图上只有9、10月两点。",
       "series": [
         {
-          "period": "2026-01/02",
-          "value": 2976.7,
-          "yoy_pct": 7.2,
-          "source": "上海市统计局2026-03-23《2026年2月社会消费品零售总额》（1-2月合并发布，无单月拆分）"
-        },
-        {
-          "period": "2026-03",
-          "value": 1304.8,
-          "yoy_pct": 1.9,
-          "source": "上海市统计局2026-04-24《2026年3月社会消费品零售总额》"
-        },
-        {
           "period": "2026-04",
-          "value": 1280.98,
-          "yoy_pct": -1.3,
-          "source": "上海市统计局2026-05-15《2026年4月社会消费品零售总额》"
+          "shanghai_yoy": -1.3,
+          "beijing_yoy": null
         },
         {
           "period": "2026-05",
-          "value": 1445.27,
-          "yoy_pct": -4.7,
-          "source": "上海市统计局2026-06-16《2026年5月社会消费品零售总额》"
+          "shanghai_yoy": -4.7,
+          "beijing_yoy": null
         },
         {
           "period": "2026-06",
-          "value": 1311.98,
-          "yoy_pct": -5.5,
-          "source": "上海市统计局2026-07-16《2026年6月社会消费品零售总额》"
+          "shanghai_yoy": -5.5,
+          "beijing_yoy": null
         },
         {
           "period": "2026-07",
-          "value": 1209.78,
-          "yoy_pct": -6.3,
-          "source": "上海市统计局2026-08-19《2026年7月社会消费品零售总额》"
+          "shanghai_yoy": -6.3,
+          "beijing_yoy": null
         },
         {
           "period": "2026-08",
-          "value": 1282.81,
-          "yoy_pct": -6.7,
-          "source": "上海市统计局2026-09-17《2026年8月社会消费品零售总额》"
+          "shanghai_yoy": -6.7,
+          "beijing_yoy": null
         },
         {
           "period": "2026-09",
-          "value": 1349.02,
-          "yoy_pct": -2.0,
-          "source": "上海市统计局2026-10-23《2026年9月社会消费品零售总额》"
+          "shanghai_yoy": -2.0,
+          "beijing_yoy": 10.3
         },
         {
           "period": "2026-10",
-          "value": 1478.08,
-          "yoy_pct": -4.5,
-          "source": "上海市统计局2026-11-18《2026年10月社会消费品零售总额》"
+          "shanghai_yoy": -4.5,
+          "beijing_yoy": -12.08
         }
       ]
     },
     {
-      "id": "beijing_retail_sales",
-      "name": "北京社会消费品零售总额（单月）",
-      "unit": "亿元",
-      "source": "北京市统计局月度消费市场运行情况",
-      "notes": "北京官方发布以累计口径为主，单月值为累计相减计算值（已标注）；单月同比官方仅公布4月-4.8%、9月+10.3%、10月-12.08%，其余月份留空不推算。累计序列见 cumulative_series。",
-      "series": [
-        {
-          "period": "2026-01/02",
-          "value": 2402.7,
-          "yoy_pct": -0.3,
-          "source": "北京市统计局2026-03-17《2026年1-2月北京消费品市场运行情况》",
-          "note": "1-2月合并累计值，无单月拆分；此为累计口径"
-        },
-        {
-          "period": "2026-03",
-          "value": 1036.2,
-          "yoy_pct": null,
-          "source": "北京市统计局2026-04-20一季度消费市场运行情况解读",
-          "note": "单月值为相邻累计值相减的计算值；北京市统计局该月发布未给出单月同比，留空（不以累计增速推算）"
-        },
-        {
-          "period": "2026-04",
-          "value": 979.0,
-          "yoy_pct": -4.8,
-          "source": "北京市统计局2026-05-19《2026年1-4月北京消费市场运行情况》",
-          "note": "单月值为相邻累计值相减的计算值"
-        },
-        {
-          "period": "2026-05",
-          "value": 1051.1,
-          "yoy_pct": null,
-          "source": "北京市统计局2026-06-17《2026年1-5月北京消费市场运行情况》",
-          "note": "单月值为相邻累计值相减的计算值；北京市统计局该月发布未给出单月同比，留空（不以累计增速推算）"
-        },
-        {
-          "period": "2026-06",
-          "value": 1118.8,
-          "yoy_pct": null,
-          "source": "北京市统计局2026-07-20上半年消费市场运行情况解读",
-          "note": "单月值为相邻累计值相减的计算值；北京市统计局该月发布未给出单月同比，留空（不以累计增速推算）"
-        },
-        {
-          "period": "2026-07",
-          "value": 929.7,
-          "yoy_pct": null,
-          "source": "北京市统计局2026-08-18《2026年1-7月北京消费市场运行情况》",
-          "note": "单月值为相邻累计值相减的计算值；北京市统计局该月发布未给出单月同比，留空（不以累计增速推算）"
-        },
-        {
-          "period": "2026-08",
-          "value": 961.7,
-          "yoy_pct": null,
-          "source": "北京市统计局2026-09-16《2026年1-8月北京消费市场运行情况》",
-          "note": "单月值为相邻累计值相减的计算值；北京市统计局该月发布未给出单月同比，留空（不以累计增速推算）"
-        },
-        {
-          "period": "2026-09",
-          "value": 1259.5,
-          "yoy_pct": 10.3,
-          "source": "北京市统计局2026-10-21前三季度消费市场运行情况解读",
-          "note": "单月值为相邻累计值相减的计算值"
-        },
-        {
-          "period": "2026-10",
-          "value": 1270.9,
-          "yoy_pct": -12.08,
-          "source": "北京市统计局2026-11-17《2026年1-10月北京消费市场运行情况》",
-          "note": "单月值1270.88亿元、同比-12.08%为看板已知值（官方口径）；累计相减得1270.9亿元，与之吻合（尾差为累计值保留一位小数所致）"
-        }
-      ],
-      "cumulative_series": [
-        {
-          "period": "2026-01/02",
-          "value": 2402.7,
-          "yoy_pct": -0.3,
-          "source": "北京市统计局2026-03-17《2026年1-2月北京消费品市场运行情况》"
-        },
-        {
-          "period": "2026-01/03",
-          "value": 3438.9,
-          "yoy_pct": -0.6,
-          "source": "北京市统计局2026-04-20一季度消费市场运行情况解读"
-        },
-        {
-          "period": "2026-01/04",
-          "value": 4417.9,
-          "yoy_pct": -1.5,
-          "source": "北京市统计局2026-05-19《2026年1-4月北京消费市场运行情况》"
-        },
-        {
-          "period": "2026-01/05",
-          "value": 5469.0,
-          "yoy_pct": -2.5,
-          "source": "北京市统计局2026-06-17《2026年1-5月北京消费市场运行情况》"
-        },
-        {
-          "period": "2026-01/06",
-          "value": 6587.8,
-          "yoy_pct": -2.2,
-          "source": "北京市统计局2026-07-20上半年消费市场运行情况解读"
-        },
-        {
-          "period": "2026-01/07",
-          "value": 7517.5,
-          "yoy_pct": -2.0,
-          "source": "北京市统计局2026-08-18《2026年1-7月北京消费市场运行情况》"
-        },
-        {
-          "period": "2026-01/08",
-          "value": 8479.2,
-          "yoy_pct": -2.1,
-          "source": "北京市统计局2026-09-16《2026年1-8月北京消费市场运行情况》"
-        },
-        {
-          "period": "2026-01/09",
-          "value": 9738.7,
-          "yoy_pct": -0.7,
-          "source": "北京市统计局2026-10-21前三季度消费市场运行情况解读"
-        },
-        {
-          "period": "2026-01/10",
-          "value": 11009.6,
-          "yoy_pct": -2.1,
-          "source": "北京市统计局2026-11-17《2026年1-10月北京消费市场运行情况》"
-        }
-      ]
-    },
-    {
-      "id": "land_sale_revenue_cumulative",
-      "name": "国有土地使用权出让收入（累计）",
+      "id": "land_sale_revenue_annual",
+      "name": "土地出让收入 · 年度",
       "unit": "万亿元",
-      "source": "财政部各月财政收支情况",
-      "notes": "累计口径，与看板一致；value_yi为亿元原值。1-10月1.8526万亿同比-25.8%，与看板1.85万亿一致。",
+      "chart": "bar",
+      "source": "财政部历年财政收支情况；2026年为1-10月累计，未满年度与全年不可比",
+      "notes": "2018-2025为全年值，2026为1-10月累计1.85万亿元同比-25.8%，未满年度与全年不可比；峰值2021年8.71万亿元。",
       "series": [
         {
-          "period": "2026-01/02",
-          "value": 0.3547,
-          "value_yi": 3547,
-          "yoy_pct": -25.2,
-          "source": "财政部2026-03-19发布《2026年1—2月财政收支情况》"
+          "period": "2018",
+          "value": 6.51
         },
         {
-          "period": "2026-01/03",
-          "value": 0.5176,
-          "value_yi": 5176,
-          "yoy_pct": -24.4,
-          "source": "财政部2026-04-24一季度财政收支情况发布会"
+          "period": "2019",
+          "value": 7.04
         },
         {
-          "period": "2026-01/04",
-          "value": 0.6801,
-          "value_yi": 6801,
-          "yoy_pct": -27.2,
-          "source": "财政部2026-05-20发布《2026年1—4月财政收支情况》"
+          "period": "2020",
+          "value": 8.41
         },
         {
-          "period": "2026-01/05",
-          "value": 0.8048,
-          "value_yi": 8048,
-          "yoy_pct": -28.7,
-          "source": "财政部2026-06-22发布《2026年1—5月财政收支情况》"
+          "period": "2021",
+          "value": 8.71
         },
         {
-          "period": "2026-01/06",
-          "value": 0.9778,
-          "value_yi": 9778,
-          "yoy_pct": -31.5,
-          "source": "财政部2026-07-22上半年财政收支情况发布会"
+          "period": "2022",
+          "value": 6.69
         },
         {
-          "period": "2026-01/07",
-          "value": 1.1731,
-          "value_yi": 11731,
-          "yoy_pct": -30.8,
-          "source": "财政部2026-08-21发布《2026年1—7月财政收支情况》"
+          "period": "2023",
+          "value": 5.8
         },
         {
-          "period": "2026-01/08",
-          "value": 1.3753,
-          "value_yi": 13753,
-          "yoy_pct": -28.6,
-          "source": "财政部2026-09-18发布《2026年1—8月财政收支情况》"
+          "period": "2024",
+          "value": 4.87
         },
         {
-          "period": "2026-01/09",
-          "value": 1.6087,
-          "value_yi": 16087,
-          "yoy_pct": -27.9,
-          "source": "财政部2026-10-23前三季度财政收支情况发布会"
+          "period": "2025",
+          "value": 4.15
         },
         {
-          "period": "2026-01/10",
-          "value": 1.8526,
-          "value_yi": 18526,
-          "yoy_pct": -25.8,
-          "source": "财政部2026年1—10月财政收支情况（2026-11月发布）"
+          "period": "2026",
+          "value": 1.85,
+          "label": "2026 1-10月",
+          "partial": true
         }
       ]
     },
     {
-      "id": "tax_revenue_cumulative",
-      "name": "全国税收收入（累计）",
+      "id": "tax_revenue_annual",
+      "name": "全国税收收入 · 年度",
       "unit": "万亿元",
-      "source": "财政部各月财政收支情况",
-      "notes": "累计口径；1-10月16.2622万亿同比+6.0%，与看板一致。",
+      "chart": "bar",
+      "source": "财政部历年财政收支情况；2026年为1-10月累计，未满年度与全年不可比",
+      "notes": "2018-2025为全年值，2026为1-10月累计16.26万亿元同比+6.0%、预算完成度89.6%，未满年度与全年不可比。",
       "series": [
         {
-          "period": "2026-01/02",
-          "value": 3.6393,
-          "value_yi": 36393,
-          "yoy_pct": 0.1,
-          "source": "财政部2026-03-19发布《2026年1—2月财政收支情况》"
+          "period": "2018",
+          "value": 15.64,
+          "budget_completion_pct": 101.8
         },
         {
-          "period": "2026-01/03",
-          "value": 4.8505,
-          "value_yi": 48505,
-          "yoy_pct": 2.2,
-          "source": "财政部2026-04-24一季度财政收支情况发布会"
+          "period": "2019",
+          "value": 15.8,
+          "budget_completion_pct": 97.9
         },
         {
-          "period": "2026-01/04",
-          "value": 6.8097,
-          "value_yi": 68097,
-          "yoy_pct": 3.9,
-          "source": "财政部2026-05-20发布《2026年1—4月财政收支情况》"
+          "period": "2020",
+          "value": 15.43,
+          "budget_completion_pct": 100.7
         },
         {
-          "period": "2026-01/05",
-          "value": 8.2617,
-          "value_yi": 82617,
-          "yoy_pct": 4.4,
-          "source": "财政部2026-06-22发布《2026年1—5月财政收支情况》"
+          "period": "2021",
+          "value": 17.27,
+          "budget_completion_pct": 101.8
         },
         {
-          "period": "2026-01/06",
-          "value": 9.7865,
-          "value_yi": 97865,
-          "yoy_pct": 5.3,
-          "source": "财政部2026-07-22上半年财政收支情况发布会"
+          "period": "2022",
+          "value": 16.66,
+          "budget_completion_pct": 92.5
         },
         {
-          "period": "2026-01/07",
-          "value": 11.8381,
-          "value_yi": 118381,
-          "yoy_pct": 6.7,
-          "source": "财政部2026-08-21发布《2026年1—7月财政收支情况》"
+          "period": "2023",
+          "value": 18.11,
+          "budget_completion_pct": 97.9
         },
         {
-          "period": "2026-01/08",
-          "value": 12.9104,
-          "value_yi": 129104,
-          "yoy_pct": 6.6,
-          "source": "财政部2026-09-18发布《2026年1—8月财政收支情况》"
+          "period": "2024",
+          "value": 17.5,
+          "budget_completion_pct": 93.2
         },
         {
-          "period": "2026-01/09",
-          "value": 14.0706,
-          "value_yi": 140706,
-          "yoy_pct": 6.1,
-          "source": "财政部2026-10-23前三季度财政收支情况发布会"
+          "period": "2025",
+          "value": 17.64,
+          "budget_completion_pct": 97.2
         },
         {
-          "period": "2026-01/10",
-          "value": 16.2622,
-          "value_yi": 162622,
-          "yoy_pct": 6.0,
-          "source": "财政部2026年1—10月财政收支情况（2026-11月发布）"
+          "period": "2026",
+          "value": 16.26,
+          "label": "2026 1-10月",
+          "partial": true,
+          "budget_completion_pct": 89.6
         }
       ]
     },
     {
-      "id": "total_fiscal_revenue_cumulative",
-      "name": "全国财政总收入（一般公共预算收入+政府性基金收入，累计）",
+      "id": "total_fiscal_revenue_annual",
+      "name": "财政总收入 · 年度",
       "unit": "万亿元",
-      "source": "财政部各月财政收支情况（两本账相加）",
-      "notes": "合并值为计算值，财政部不发布合并同比，yoy_pct留空，分项及各自同比见components_yi。1-10月22.4794万亿，看板标22.48万亿同比+1.7%（合并同比为看板口径，本文件未复算）。",
+      "chart": "stacked_bar",
+      "source": "财政部历年财政收支情况；2026年为1-10月累计，未满年度与全年不可比",
+      "notes": "一般公共预算收入+政府性基金收入两本账合计；2026为1-10月累计，未满年度与全年不可比。",
       "series": [
         {
-          "period": "2026-01/02",
-          "value": 4.9517,
-          "value_yi": 49517,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_revenue": 44154,
-            "general_public_budget_revenue_yoy_pct": 0.7,
-            "government_fund_revenue": 5363,
-            "government_fund_revenue_yoy_pct": -16.0
-          },
-          "source": "财政部2026-03-19发布《2026年1—2月财政收支情况》",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2018",
+          "value": 25.88,
+          "general_public_budget": 18.34,
+          "government_fund": 7.54
         },
         {
-          "period": "2026-01/03",
-          "value": 6.9364,
-          "value_yi": 69364,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_revenue": 61613,
-            "general_public_budget_revenue_yoy_pct": 2.4,
-            "government_fund_revenue": 7751,
-            "government_fund_revenue_yoy_pct": -16.2
-          },
-          "source": "财政部2026-04-24一季度财政收支情况发布会",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2019",
+          "value": 27.49,
+          "general_public_budget": 19.04,
+          "government_fund": 8.45
         },
         {
-          "period": "2026-01/04",
-          "value": 9.3612,
-          "value_yi": 93612,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_revenue": 83404,
-            "general_public_budget_revenue_yoy_pct": 3.5,
-            "government_fund_revenue": 10208,
-            "government_fund_revenue_yoy_pct": -18.9
-          },
-          "source": "财政部2026-05-20发布《2026年1—4月财政收支情况》",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2020",
+          "value": 27.64,
+          "general_public_budget": 18.29,
+          "government_fund": 9.35
         },
         {
-          "period": "2026-01/05",
-          "value": 11.2983,
-          "value_yi": 112983,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_revenue": 100465,
-            "general_public_budget_revenue_yoy_pct": 4.0,
-            "government_fund_revenue": 12518,
-            "government_fund_revenue_yoy_pct": -19.2
-          },
-          "source": "财政部2026-06-22发布《2026年1—5月财政收支情况》",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2021",
+          "value": 30.06,
+          "general_public_budget": 20.25,
+          "government_fund": 9.8
         },
         {
-          "period": "2026-01/06",
-          "value": 13.6291,
-          "value_yi": 136291,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_revenue": 121047,
-            "general_public_budget_revenue_yoy_pct": 4.7,
-            "government_fund_revenue": 15244,
-            "government_fund_revenue_yoy_pct": -21.6
-          },
-          "source": "财政部2026-07-22上半年财政收支情况发布会",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2022",
+          "value": 28.16,
+          "general_public_budget": 20.37,
+          "government_fund": 7.79
         },
         {
-          "period": "2026-01/07",
-          "value": 16.1915,
-          "value_yi": 161915,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_revenue": 143696,
-            "general_public_budget_revenue_yoy_pct": 5.8,
-            "government_fund_revenue": 18219,
-            "government_fund_revenue_yoy_pct": -21.2
-          },
-          "source": "财政部2026-08-21发布《2026年1—7月财政收支情况》",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2023",
+          "value": 28.75,
+          "general_public_budget": 21.68,
+          "government_fund": 7.07
         },
         {
-          "period": "2026-01/08",
-          "value": 17.8052,
-          "value_yi": 178052,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_revenue": 156633,
-            "general_public_budget_revenue_yoy_pct": 5.7,
-            "government_fund_revenue": 21419,
-            "government_fund_revenue_yoy_pct": -19.0
-          },
-          "source": "财政部2026-09-18发布《2026年1—8月财政收支情况》",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2024",
+          "value": 28.18,
+          "general_public_budget": 21.97,
+          "government_fund": 6.21
         },
         {
-          "period": "2026-01/09",
-          "value": 19.7302,
-          "value_yi": 197302,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_revenue": 172292,
-            "general_public_budget_revenue_yoy_pct": 5.1,
-            "government_fund_revenue": 25010,
-            "government_fund_revenue_yoy_pct": -18.6
-          },
-          "source": "财政部2026-10-23前三季度财政收支情况发布会",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2025",
+          "value": 27.37,
+          "general_public_budget": 21.6,
+          "government_fund": 5.77
         },
         {
-          "period": "2026-01/10",
-          "value": 22.4794,
-          "value_yi": 224794,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_revenue": 195671,
-            "general_public_budget_revenue_yoy_pct": 4.9,
-            "government_fund_revenue": 29123,
-            "government_fund_revenue_yoy_pct": -15.5
-          },
-          "source": "财政部2026年1—10月财政收支情况（2026-11月发布）",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2026",
+          "value": 22.48,
+          "label": "2026 1-10月",
+          "partial": true,
+          "general_public_budget": 19.57,
+          "government_fund": 2.91
         }
       ]
     },
     {
-      "id": "total_fiscal_expenditure_cumulative",
-      "name": "全国财政支出（一般公共预算支出+政府性基金支出，累计）",
+      "id": "total_fiscal_expenditure_annual",
+      "name": "财政支出 · 年度",
       "unit": "万亿元",
-      "source": "财政部各月财政收支情况（两本账相加）",
-      "notes": "合并值为计算值，合并同比留空，分项见components_yi。1-10月29.7788万亿（一般公共22.8042万亿+基金6.9746万亿），看板标29.78万亿同比-2.9%，一致。",
+      "chart": "stacked_bar",
+      "source": "财政部历年财政收支情况；2026年为1-10月累计，未满年度与全年不可比",
+      "notes": "一般公共预算支出+政府性基金支出两本账合计；2025年40.03万亿元首次破40万亿；2026为1-10月累计，未满年度与全年不可比。",
       "series": [
         {
-          "period": "2026-01/02",
-          "value": 5.988,
-          "value_yi": 59880,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_expenditure": 46706,
-            "general_public_budget_expenditure_yoy_pct": 3.6,
-            "government_fund_expenditure": 13174,
-            "government_fund_expenditure_yoy_pct": 16.0
-          },
-          "source": "财政部2026-03-19发布《2026年1—2月财政收支情况》",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2018",
+          "value": 30.15,
+          "general_public_budget": 22.09,
+          "government_fund": 8.06
         },
         {
-          "period": "2026-01/03",
-          "value": 9.5093,
-          "value_yi": 95093,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_expenditure": 74706,
-            "general_public_budget_expenditure_yoy_pct": 2.6,
-            "government_fund_expenditure": 20387,
-            "government_fund_expenditure_yoy_pct": 3.1
-          },
-          "source": "财政部2026-04-24一季度财政收支情况发布会",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2019",
+          "value": 33.82,
+          "general_public_budget": 23.89,
+          "government_fund": 9.93
         },
         {
-          "period": "2026-01/04",
-          "value": 12.024,
-          "value_yi": 120240,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_expenditure": 94809,
-            "general_public_budget_expenditure_yoy_pct": 1.3,
-            "government_fund_expenditure": 25431,
-            "government_fund_expenditure_yoy_pct": -2.7
-          },
-          "source": "财政部2026-05-20发布《2026年1—4月财政收支情况》",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2020",
+          "value": 36.37,
+          "general_public_budget": 24.56,
+          "government_fund": 11.81
         },
         {
-          "period": "2026-01/05",
-          "value": 14.4611,
-          "value_yi": 144611,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_expenditure": 113877,
-            "general_public_budget_expenditure_yoy_pct": 0.8,
-            "government_fund_expenditure": 30734,
-            "government_fund_expenditure_yoy_pct": -4.3
-          },
-          "source": "财政部2026-06-22发布《2026年1—5月财政收支情况》",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2021",
+          "value": 36.0,
+          "general_public_budget": 24.63,
+          "government_fund": 11.37
         },
         {
-          "period": "2026-01/06",
-          "value": 18.2034,
-          "value_yi": 182034,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_expenditure": 143329,
-            "general_public_budget_expenditure_yoy_pct": 1.5,
-            "government_fund_expenditure": 38705,
-            "government_fund_expenditure_yoy_pct": -16.4
-          },
-          "source": "财政部2026-07-22上半年财政收支情况发布会",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2022",
+          "value": 37.12,
+          "general_public_budget": 26.06,
+          "government_fund": 11.06
         },
         {
-          "period": "2026-01/07",
-          "value": 20.8299,
-          "value_yi": 208299,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_expenditure": 162889,
-            "general_public_budget_expenditure_yoy_pct": 1.3,
-            "government_fund_expenditure": 45410,
-            "government_fund_expenditure_yoy_pct": -16.4
-          },
-          "source": "财政部2026-08-21发布《2026年1—7月财政收支情况》",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2023",
+          "value": 37.59,
+          "general_public_budget": 27.46,
+          "government_fund": 10.13
         },
         {
-          "period": "2026-01/08",
-          "value": 23.3399,
-          "value_yi": 233399,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_expenditure": 181451,
-            "general_public_budget_expenditure_yoy_pct": 1.2,
-            "government_fund_expenditure": 51948,
-            "government_fund_expenditure_yoy_pct": -17.0
-          },
-          "source": "财政部2026-09-18发布《2026年1—8月财政收支情况》",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2024",
+          "value": 38.6,
+          "general_public_budget": 28.45,
+          "government_fund": 10.15
         },
         {
-          "period": "2026-01/09",
-          "value": 27.2953,
-          "value_yi": 272953,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_expenditure": 210199,
-            "general_public_budget_expenditure_yoy_pct": 1.0,
-            "government_fund_expenditure": 62754,
-            "government_fund_expenditure_yoy_pct": -16.2
-          },
-          "source": "财政部2026-10-23前三季度财政收支情况发布会",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2025",
+          "value": 40.03,
+          "general_public_budget": 28.74,
+          "government_fund": 11.29
         },
         {
-          "period": "2026-01/10",
-          "value": 29.7788,
-          "value_yi": 297788,
-          "yoy_pct": null,
-          "components_yi": {
-            "general_public_budget_expenditure": 228042,
-            "general_public_budget_expenditure_yoy_pct": 1.0,
-            "government_fund_expenditure": 69746,
-            "government_fund_expenditure_yoy_pct": -13.8
-          },
-          "source": "财政部2026年1—10月财政收支情况（2026-11月发布）",
-          "note": "两本账相加的计算值；财政部不发布合并同比，故yoy_pct留空"
+          "period": "2026",
+          "value": 29.78,
+          "label": "2026 1-10月",
+          "partial": true,
+          "general_public_budget": 22.8,
+          "government_fund": 6.97
         }
       ]
     },
     {
       "id": "mobile_phone_shipments",
-      "name": "国内手机出货量（单月）",
+      "name": "国内手机出货量 · 月度",
       "unit": "万部",
-      "source": "中国信通院国内手机市场运行分析报告",
-      "notes": "7月、8月单月值未查到可核实官方数，留空并注明累计锚点；含2025-12作往前延伸。10月2965.6万部、11月2090.3万部同比-30.7%与看板一致。",
+      "chart": "bar",
+      "source": "中国信息通信研究院《国内手机市场运行分析报告》各月发布（官方原文或权威媒体转述）",
+      "notes": "2025-01至2026-11共23个月；2026年7、8月信通院改季度发布无官方单月值，为约值并标注；峰值2025-10的3226.7万部。",
       "series": [
+        {
+          "period": "2025-01",
+          "value": 2724.3,
+          "approx": false
+        },
+        {
+          "period": "2025-02",
+          "value": 1966.2,
+          "approx": false
+        },
+        {
+          "period": "2025-03",
+          "value": 2276.5,
+          "approx": false
+        },
+        {
+          "period": "2025-04",
+          "value": 2503.8,
+          "approx": false
+        },
+        {
+          "period": "2025-05",
+          "value": 2371.6,
+          "approx": false
+        },
+        {
+          "period": "2025-06",
+          "value": 2259.8,
+          "approx": false
+        },
+        {
+          "period": "2025-07",
+          "value": 2809.3,
+          "approx": false
+        },
+        {
+          "period": "2025-08",
+          "value": 2260.3,
+          "approx": false
+        },
+        {
+          "period": "2025-09",
+          "value": 2793.1,
+          "approx": false
+        },
+        {
+          "period": "2025-10",
+          "value": 3226.7,
+          "approx": false
+        },
+        {
+          "period": "2025-11",
+          "value": 3016.1,
+          "approx": false
+        },
         {
           "period": "2025-12",
           "value": 2447.3,
-          "yoy_pct": -29.1,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）"
+          "approx": false
         },
         {
           "period": "2026-01",
           "value": 2286.6,
-          "yoy_pct": -16.1,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）"
+          "approx": false
         },
         {
           "period": "2026-02",
           "value": 1678.9,
-          "yoy_pct": -14.6,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）"
+          "approx": false
         },
         {
           "period": "2026-03",
           "value": 2115.0,
-          "yoy_pct": -7.1,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）"
+          "approx": false
         },
         {
           "period": "2026-04",
           "value": 2573.3,
-          "yoy_pct": 2.8,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）"
+          "approx": false
         },
         {
           "period": "2026-05",
           "value": 2763.9,
-          "yoy_pct": 16.5,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）"
+          "approx": false
         },
         {
           "period": "2026-06",
           "value": 1914.9,
-          "yoy_pct": -15.3,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）"
+          "approx": false
         },
         {
           "period": "2026-07",
-          "value": null,
-          "yoy_pct": null,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）",
-          "note": "单月值未查到可核实官方数，留空；已知累计：1-9月1.89亿部同比-14.1%、1-10月2.18亿部同比-13.3%、1-11月2.39亿部同比-15.2%"
+          "value": 1675,
+          "approx": true
         },
         {
           "period": "2026-08",
-          "value": null,
-          "yoy_pct": null,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）",
-          "note": "单月值未查到可核实官方数，留空；已知累计：1-9月1.89亿部同比-14.1%、1-10月2.18亿部同比-13.3%、1-11月2.39亿部同比-15.2%"
+          "value": 1679,
+          "approx": true
         },
         {
           "period": "2026-09",
           "value": 2185.6,
-          "yoy_pct": -21.7,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）"
+          "approx": false
         },
         {
           "period": "2026-10",
           "value": 2965.6,
-          "yoy_pct": -8.1,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）"
+          "approx": false
         },
         {
           "period": "2026-11",
           "value": 2090.3,
-          "yoy_pct": -30.7,
-          "source": "中国信通院国内手机市场运行分析报告（各月发布，权威媒体转述）"
+          "approx": false
         }
       ]
     }
