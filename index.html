@@ -240,7 +240,7 @@ function drawChart(series){
         });
         ind.series.forEach((p,i)=>label({label:p.period.slice(5)+"月"},i));
         ctx.font="bold 23px sans-serif";ctx.fillStyle="#d29922";
-        ctx.fillText("上海七连负",cx(3)-70,y(-6.3)+52);
+        ctx.fillText("上海4月转负·七连负",cx(2)-110,y(-5.5)+52);
         ctx.fillText("北京9月+10.3%→10月-12.08%急转",cx(5)-190,y(10.3)-34);
       }else{
         const vals=ind.series.map(p=>p.value);
@@ -271,11 +271,11 @@ function drawChart(series){
             ctx.fillText(c,cx(i)-ctx.measureText(c).width/2,y(p.value)-40);}
           label(p,i);
         });
-        const ANN={land_sale_revenue_annual:{"2021":"峰值 8.71万亿","2025":"较峰值腰斩过半"},
-          tax_revenue_annual:{"2023":"峰值 18.11万亿"},
+        const ANN={land_sale_revenue_annual:{"2021":"峰值 8.71万亿","2022":"转降-23%","2025":"跌破峰值一半"},
+          tax_revenue_annual:{"2022":"转降","2023":"见顶 18.11万亿"},
           total_fiscal_revenue_annual:{"2021":"首破30万亿"},
-          total_fiscal_expenditure_annual:{"2025":"首破40万亿"},
-          mobile_phone_shipments:{"2025-10":"峰值 3226.7万部","2026-11":"同比-30.7%"}}[ind.id]||{};
+          total_fiscal_expenditure_annual:{"2021":"唯一回落","2025":"首破40万亿"},
+          mobile_phone_shipments:{"2025-10":"峰值 3226.7万部","2026-07":"谷底 约1675万部","2026-11":"同比-30.7%"}}[ind.id]||{};
         ctx.font="bold 23px sans-serif";ctx.fillStyle="#d29922";
         ind.series.forEach((p,i)=>{const t=ANN[p.period];if(!t)return;
           ctx.beginPath();ctx.arc(cx(i),y(p.value),8,0,7);ctx.fill();
