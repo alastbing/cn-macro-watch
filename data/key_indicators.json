@@ -1,0 +1,81 @@
+{
+  "as_of": "2026-12-15",
+  "note": "与中美经济数据看板「重点数据监控」保持一致：任一指标新数据上板同轮同步本文件并推送；中方10:10/美方21:45检查后实时更新。",
+  "indicators": [
+    {
+      "key": "fx_reserves",
+      "name": "外汇储备",
+      "period": "2026-11",
+      "value": 3.3842,
+      "unit": "万亿美元",
+      "detail": "11月末跌破3.4万亿；黄金储备7894万盎司连续25个月增持；下一次约2027-01-07",
+      "series_file": "data/fx_reserves.json"
+    },
+    {
+      "key": "sme_quarterly_revenue",
+      "name": "中小微季度营业额",
+      "period": "2026Q3",
+      "value": 9.3,
+      "unit": "万元/季度",
+      "detail": "较2023Q3的14.2万累计降约35%，环比回升8.2%；下份季报约2027年1月底",
+      "series_file": "data/sme_quarterly_revenue.json"
+    },
+    {
+      "key": "jinghu_retail_sales",
+      "name": "京沪社零",
+      "period": "2026-10",
+      "value": null,
+      "unit": "亿元",
+      "detail": "上海1478亿元同比-4.5%七连负；北京1270.88亿元同比-12.08%；11月数据约12月16-18日发布"
+    },
+    {
+      "key": "land_finance_revenue",
+      "name": "土地财政收入",
+      "period": "2026年1-10月",
+      "value": 1.85,
+      "unit": "万亿元",
+      "detail": "同比-25.8%；1-11月约12月20日发布"
+    },
+    {
+      "key": "tax_revenue",
+      "name": "全国税收收入",
+      "period": "2026年1-10月",
+      "value": 16.26,
+      "unit": "万亿元",
+      "detail": "同比+6.0%，完成度89.6%"
+    },
+    {
+      "key": "fiscal_total_revenue",
+      "name": "全国财政总收入",
+      "period": "2026年1-10月",
+      "value": 22.48,
+      "unit": "万亿元",
+      "detail": "同比+1.7%；一般公共预算+政府性基金两本账合计"
+    },
+    {
+      "key": "fiscal_total_expenditure",
+      "name": "全国财政支出",
+      "period": "2026年1-10月",
+      "value": 29.78,
+      "unit": "万亿元",
+      "detail": "同比-2.9%；一般公共22.80万亿+1.0%、基金6.97万亿-13.8%"
+    },
+    {
+      "key": "phone_shipments",
+      "name": "国内手机出货量",
+      "period": "2026-11",
+      "value": 2090.3,
+      "unit": "万部",
+      "detail": "同比-30.7%，5G占比92.2%；前11月累计2.39亿部同比-15.2%"
+    },
+    {
+      "key": "household_loans_monthly",
+      "name": "居民贷款单月增减",
+      "period": "2026-11",
+      "value": -3400,
+      "unit": "亿元",
+      "detail": "短贷约-2300亿、中长贷-1157亿；连续五个月净偿还",
+      "series_file": "data/household_loans_monthly.json"
+    }
+  ]
+}

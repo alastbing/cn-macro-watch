@@ -65,6 +65,12 @@
   </div>
 
   <div class="card">
+    <h2>重点数据监控</h2>
+    <div class="meta" id="key-meta">与中美经济数据看板保持一致，中方 10:10／美方 21:45 检查后实时同步</div>
+    <div class="grid" id="key-cards" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
     <h2>最新发布</h2>
     <div class="grid" id="cards" style="margin-top:12px"></div>
   </div>
@@ -181,6 +187,15 @@ function drawChart(series){
     ctx.fillStyle="#8b949e";ctx.font="22px sans-serif";
     ctx.fillText("1978 1.67亿美元",x(0)+6,y(0)-64);
   }catch(e){document.getElementById("fx-meta").textContent="数据加载失败："+e.message;}
+
+  try{
+    const key=await loadJSON("data/key_indicators.json");
+    document.getElementById("key-meta").textContent="与中美经济数据看板保持一致，中方 10:10／美方 21:45 检查后实时同步 · 数据截至 "+key.as_of;
+    document.getElementById("key-cards").innerHTML=key.indicators.map(d=>
+      '<div class="ind"><div class="name">'+d.name+'</div><div class="val">'+
+      (d.value!==null?d.value+' <span style="font-size:13px;color:var(--muted)">'+d.unit+"</span>":"—")+
+      '</div><div class="note">'+d.period+"<br>"+d.detail+"</div></div>").join("");
+  }catch(e){document.getElementById("key-meta").textContent="数据加载失败："+e.message;}
 
   try{
     const tl=await loadJSON("data/timeline.json");
