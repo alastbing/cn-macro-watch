@@ -47,6 +47,12 @@ python -m cn_macro_watch timeline
 - 预期值来源须注明（路透/金十/第一财经首席调研等），口径不同时写清区间。
 - 告警阈值默认实际偏离预期 ±30%；新增贷款等小基数指标同时报告在调查区间中的位置，避免百分比放大误导。
 
+## 更新策略 / Update strategy
+
+数据更新不依赖任何人的本地机器：仓库自带 GitHub Actions 每天北京时间 10:10 自动抓取各官方数据源（外汇局/财政部/央行/统计局/信通院），有新发布才提交，预览页随数据自动更新。Fork 后启用 Actions + Pages 即可获得同样的自动更新。详见 [docs/UPDATE_STRATEGY.md](docs/UPDATE_STRATEGY.md)。
+
+预览页：https://alastbing.github.io/cn-macro-watch/
+
 ## 路线图 / Roadmap
 
 - [ ] 央行/统计局/财政部发布页自动抓取
