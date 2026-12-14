@@ -64,6 +64,8 @@
     <div class="meta" id="fx-notes"></div>
   </div>
 
+  <div id="series-charts"></div>
+
   <div class="card">
     <h2>重点数据监控</h2>
     <div class="meta" id="key-meta">与中美经济数据看板保持一致，中方 10:10／美方 21:45 检查后实时同步</div>
@@ -187,6 +189,44 @@ function drawChart(series){
     ctx.fillStyle="#8b949e";ctx.font="22px sans-serif";
     ctx.fillText("1978 1.67亿美元",x(0)+6,y(0)-64);
   }catch(e){document.getElementById("fx-meta").textContent="数据加载失败："+e.message;}
+
+  try{
+    const ks=await loadJSON("data/key_series.json");
+    const host=document.getElementById("series-charts");
+    const TITLES={shanghai_retail_sales:"上海社零（单月同比）",beijing_retail_sales:"北京社零（单月同比）",
+      land_sale_revenue_cumulative:"土地财政收入（累计）",tax_revenue_cumulative:"全国税收收入（累计）",
+      total_fiscal_revenue_cumulative:"全国财政总收入（累计）",total_fiscal_expenditure_cumulative:"全国财政支出（累计）",
+      mobile_phone_shipments:"国内手机出货量（单月）"};
+    ks.indicators.forEach(ind=>{
+      const isRetail=ind.id.includes("retail");
+      const pts=ind.series.map(p=>({label:p.period,v:isRetail?p.yoy_pct:p.value})).filter(p=>p.v!==null&&p.v!==undefined);
+      const last=ind.series[ind.series.length-1];
+      const card=document.createElement("div");card.className="card";
+      card.innerHTML="<h2>"+(TITLES[ind.id]||ind.name)+'</h2><div class="meta">'+ind.source+"</div>"+
+        '<div class="big">'+(isRetail?(last.yoy_pct>0?"+":"")+last.yoy_pct+"%":last.value)+
+        ' <small>'+(isRetail?"同比":ind.unit)+" · "+last.period+"</small></div>"+
+        '<canvas width="1800" height="480"></canvas><div class="meta">'+(ind.notes||[]).join(" ")+"</div>";
+      host.appendChild(card);
+      const cv=card.querySelector("canvas"),ctx=cv.getContext("2d");
+      const W=cv.width,H=cv.height,padL=110,padR=30,padT=40,padB=70;
+      const vals=pts.map(p=>p.v);
+      let max=Math.max(...vals),min=Math.min(...vals);
+      if(isRetail){max=Math.max(max,2);min=Math.min(min,-2);}
+      const span=(max-min)||1;max+=span*0.15;min-=span*0.15;
+      const x=i=>padL+(W-padL-padR)*(pts.length===1?0.5:i/(pts.length-1));
+      const y=v=>padT+(H-padT-padB)*(1-(v-min)/(max-min));
+      ctx.font="22px sans-serif";
+      [min,(min+max)/2,max].forEach(v=>{ctx.strokeStyle="#30363d";ctx.beginPath();ctx.moveTo(padL,y(v));ctx.lineTo(W-padR,y(v));ctx.stroke();
+        ctx.fillStyle="#8b949e";ctx.fillText(v.toFixed(isRetail?0:1),10,y(v)+8);});
+      if(isRetail&&min<0&&max>0){ctx.strokeStyle="#8b949e";ctx.beginPath();ctx.moveTo(padL,y(0));ctx.lineTo(W-padR,y(0));ctx.stroke();}
+      ctx.beginPath();ctx.strokeStyle="#58a6ff";ctx.lineWidth=4;
+      pts.forEach((p,i)=>{i?ctx.lineTo(x(i),y(p.v)):ctx.moveTo(x(i),y(p.v));});
+      ctx.stroke();
+      pts.forEach((p,i)=>{ctx.beginPath();ctx.fillStyle=isRetail&&p.v<0?"#f85149":"#58a6ff";
+        ctx.arc(x(i),y(p.v),6,0,7);ctx.fill();
+        ctx.fillStyle="#8b949e";ctx.fillText(p.label.replace("2026-","").replace("2025-","25-"),x(i)-30,H-24);});
+    });
+  }catch(e){document.getElementById("series-charts").innerHTML='<div class="card">序列数据加载失败：'+e.message+"</div>";}
 
   try{
     const key=await loadJSON("data/key_indicators.json");
