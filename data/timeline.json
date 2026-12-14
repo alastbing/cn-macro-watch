@@ -58,5 +58,15 @@
     "indicator": "household_loans_monthly",
     "note": "短期约 -2300 亿元，中长期 -1157 亿元；前 11 月累计减少 1.8 万亿元",
     "period": "2026-11"
+  },
+  {
+    "indicator": "fx_reserves",
+    "period": "2026-11",
+    "actual": 3.3842,
+    "expected": null,
+    "expected_source": null,
+    "note": "11月末3.3842万亿美元，跌破3.4万亿；黄金储备7894万盎司连续25个月增持；下一次约2027-01-07",
+    "deviation_pct": null,
+    "alert": false
   }
 ]

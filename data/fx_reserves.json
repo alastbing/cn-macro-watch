@@ -1,0 +1,209 @@
+{
+  "indicator": "fx_reserves",
+  "name": "中国外汇储备",
+  "unit": "亿美元",
+  "source": "国家外汇管理局历年年末外汇储备；2026 年为 11 月末数",
+  "notes": [
+    "1980 年 -12.96 亿美元为当年实际数。",
+    "2014 年 8 月月度峰值曾达 3.97 万亿美元。",
+    "2006 年 2 月底首次超过日本，成为全球第一大外汇储备国。"
+  ],
+  "series": [
+    {
+      "period": "1978",
+      "reserves_usd_100m": 1.67
+    },
+    {
+      "period": "1979",
+      "reserves_usd_100m": 8.4
+    },
+    {
+      "period": "1980",
+      "reserves_usd_100m": -12.96
+    },
+    {
+      "period": "1981",
+      "reserves_usd_100m": 27.08
+    },
+    {
+      "period": "1982",
+      "reserves_usd_100m": 69.86
+    },
+    {
+      "period": "1983",
+      "reserves_usd_100m": 89.01
+    },
+    {
+      "period": "1984",
+      "reserves_usd_100m": 82.2
+    },
+    {
+      "period": "1985",
+      "reserves_usd_100m": 26.44
+    },
+    {
+      "period": "1986",
+      "reserves_usd_100m": 20.72
+    },
+    {
+      "period": "1987",
+      "reserves_usd_100m": 29.23
+    },
+    {
+      "period": "1988",
+      "reserves_usd_100m": 33.72
+    },
+    {
+      "period": "1989",
+      "reserves_usd_100m": 55.5
+    },
+    {
+      "period": "1990",
+      "reserves_usd_100m": 110.93
+    },
+    {
+      "period": "1991",
+      "reserves_usd_100m": 217.12
+    },
+    {
+      "period": "1992",
+      "reserves_usd_100m": 194.43
+    },
+    {
+      "period": "1993",
+      "reserves_usd_100m": 211.99
+    },
+    {
+      "period": "1994",
+      "reserves_usd_100m": 516.2
+    },
+    {
+      "period": "1995",
+      "reserves_usd_100m": 735.97
+    },
+    {
+      "period": "1996",
+      "reserves_usd_100m": 1050.49
+    },
+    {
+      "period": "1997",
+      "reserves_usd_100m": 1398.9
+    },
+    {
+      "period": "1998",
+      "reserves_usd_100m": 1449.59
+    },
+    {
+      "period": "1999",
+      "reserves_usd_100m": 1546.75
+    },
+    {
+      "period": "2000",
+      "reserves_usd_100m": 1655.74
+    },
+    {
+      "period": "2001",
+      "reserves_usd_100m": 2121.65
+    },
+    {
+      "period": "2002",
+      "reserves_usd_100m": 2864.07
+    },
+    {
+      "period": "2003",
+      "reserves_usd_100m": 4032.51
+    },
+    {
+      "period": "2004",
+      "reserves_usd_100m": 6099.32
+    },
+    {
+      "period": "2005",
+      "reserves_usd_100m": 8188.72
+    },
+    {
+      "period": "2006",
+      "reserves_usd_100m": 10663.44
+    },
+    {
+      "period": "2007",
+      "reserves_usd_100m": 15282.49
+    },
+    {
+      "period": "2008",
+      "reserves_usd_100m": 19460.3
+    },
+    {
+      "period": "2009",
+      "reserves_usd_100m": 23991.52
+    },
+    {
+      "period": "2010",
+      "reserves_usd_100m": 28473.38
+    },
+    {
+      "period": "2011",
+      "reserves_usd_100m": 31811.48
+    },
+    {
+      "period": "2012",
+      "reserves_usd_100m": 33115.89
+    },
+    {
+      "period": "2013",
+      "reserves_usd_100m": 38213.15
+    },
+    {
+      "period": "2014",
+      "reserves_usd_100m": 38430.18
+    },
+    {
+      "period": "2015",
+      "reserves_usd_100m": 33303.62
+    },
+    {
+      "period": "2016",
+      "reserves_usd_100m": 30105.17
+    },
+    {
+      "period": "2017",
+      "reserves_usd_100m": 31399.49
+    },
+    {
+      "period": "2018",
+      "reserves_usd_100m": 30727.12
+    },
+    {
+      "period": "2019",
+      "reserves_usd_100m": 31079.24
+    },
+    {
+      "period": "2020",
+      "reserves_usd_100m": 32165.22
+    },
+    {
+      "period": "2021",
+      "reserves_usd_100m": 32501.66
+    },
+    {
+      "period": "2022",
+      "reserves_usd_100m": 31276.91
+    },
+    {
+      "period": "2023",
+      "reserves_usd_100m": 32379.77
+    },
+    {
+      "period": "2024",
+      "reserves_usd_100m": 32023.57
+    },
+    {
+      "period": "2025",
+      "reserves_usd_100m": 33578.69
+    },
+    {
+      "period": "2026-11",
+      "reserves_usd_100m": 33841.31
+    }
+  ]
+}

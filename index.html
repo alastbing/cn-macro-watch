@@ -56,6 +56,15 @@
   </div>
 
   <div class="card">
+    <h2>外汇储备（改革开放至今）</h2>
+    <div class="meta">国家外汇管理局历年年末数，2026 年为 11 月末数</div>
+    <div class="big" id="fx-big">—</div>
+    <div class="meta" id="fx-meta"></div>
+    <canvas id="fx-chart" width="1800" height="560"></canvas>
+    <div class="meta" id="fx-notes"></div>
+  </div>
+
+  <div class="card">
     <h2>最新发布</h2>
     <div class="grid" id="cards" style="margin-top:12px"></div>
   </div>
@@ -141,6 +150,37 @@ function drawChart(series){
       if(i%2===0||i===s.length-1){ctx.fillStyle="#8b949e";ctx.fillText(d.month.slice(2),cx-34,H-24);}
     });
   }catch(e){document.getElementById("hh-meta").textContent="数据加载失败："+e.message;}
+
+  try{
+    const fx=await loadJSON("data/fx_reserves.json");
+    const s=fx.series,last=s[s.length-1];
+    document.getElementById("fx-big").innerHTML=(last.reserves_usd_100m/10000).toFixed(2)+' <small>万亿美元 · '+last.period+'</small>';
+    document.getElementById("fx-meta").textContent="1978 年 1.67 亿美元起步，增长约 2.03 万倍；2014 年末峰值 3.84 万亿美元，2015—2016 年两年减少约 8300 亿美元";
+    document.getElementById("fx-notes").textContent=fx.notes.join(" ");
+    const cv=document.getElementById("fx-chart"),ctx=cv.getContext("2d");
+    const W=cv.width,H=cv.height,padL=90,padR=30,padT=50,padB=70;
+    const vals=s.map(d=>d.reserves_usd_100m/10000);
+    const max=4.2,min=-0.25;
+    const x=i=>padL+(W-padL-padR)*i/(s.length-1);
+    const y=v=>padT+(H-padT-padB)*(1-(v-min)/(max-min));
+    ctx.font="22px sans-serif";
+    [0,1,2,3,4].forEach(v=>{ctx.strokeStyle="#30363d";ctx.beginPath();ctx.moveTo(padL,y(v));ctx.lineTo(W-padR,y(v));ctx.stroke();
+      ctx.fillStyle="#8b949e";ctx.fillText(v+"万亿",8,y(v)+8);});
+    ctx.beginPath();ctx.strokeStyle="#f85149";ctx.lineWidth=4;
+    s.forEach((d,i)=>{i?ctx.lineTo(x(i),y(vals[i])):ctx.moveTo(x(i),y(vals[i]));});
+    ctx.stroke();
+    ctx.lineTo(x(s.length-1),y(0));ctx.lineTo(x(0),y(0));ctx.closePath();
+    ctx.fillStyle="rgba(248,81,73,.12)";ctx.fill();
+    s.forEach((d,i)=>{if(+d.period.slice(0,4)%10===8||i===s.length-1){
+      ctx.fillStyle="#8b949e";ctx.fillText(d.period.slice(0,4),x(i)-28,H-24);}});
+    const peak=s.reduce((a,b)=>b.reserves_usd_100m>a.reserves_usd_100m?b:a);
+    ctx.fillStyle="#e6edf3";ctx.font="bold 25px sans-serif";
+    ctx.fillText("峰值 "+peak.period+" 3.84万亿",x(s.indexOf(peak))-150,y(peak.reserves_usd_100m/10000)-22);
+    ctx.fillStyle="#f85149";
+    ctx.fillText("2026-11 3.38万亿",x(s.length-1)-210,y(vals[vals.length-1])-22);
+    ctx.fillStyle="#8b949e";ctx.font="22px sans-serif";
+    ctx.fillText("1978 1.67亿美元",x(0)+6,y(0)-64);
+  }catch(e){document.getElementById("fx-meta").textContent="数据加载失败："+e.message;}
 
   try{
     const tl=await loadJSON("data/timeline.json");
