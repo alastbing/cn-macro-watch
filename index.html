@@ -43,7 +43,7 @@
     <div class="big" id="sme-big">—</div>
     <div class="meta" id="sme-meta"></div>
     <canvas id="sme-chart" width="1800" height="560"></canvas>
-    <div class="meta" id="sme-notes"></div>
+    <div class="meta" id="sme-notes"></div><div class="meta" style="color:#f85149;font-weight:600">关键节点：2023Q4见顶14.7万、2026Q1首破10万、2026Q2探底8.6万</div>
   </div>
 
   <div class="card">
@@ -52,7 +52,7 @@
     <div class="big" id="hh-big">—</div>
     <div class="meta" id="hh-meta"></div>
     <canvas id="hh-chart" width="1800" height="560"></canvas>
-    <div class="meta"><span style="color:#58a6ff">■</span> 短期贷款　<span style="color:#d29922">■</span> 中长期贷款　2026-08、09 分项为约数</div>
+    <div class="meta" style="color:#f85149;font-weight:600">关键节点：2026-01中长贷峰值、02短贷最深、04双降最深、7-11月连续五个月净偿还</div><div class="meta"><span style="color:#58a6ff">■</span> 短期贷款　<span style="color:#d29922">■</span> 中长期贷款　2026-08、09 分项为约数</div>
   </div>
 
   <div class="card">
@@ -61,7 +61,7 @@
     <div class="big" id="fx-big">—</div>
     <div class="meta" id="fx-meta"></div>
     <canvas id="fx-chart" width="1800" height="560"></canvas>
-    <div class="meta" id="fx-notes"></div>
+    <div class="meta" id="fx-notes"></div><div class="meta" style="color:#f85149;font-weight:600">关键节点：2006破1万亿、2009破2万亿、2011破3万亿、2014峰值3.84万亿、2016险守3万亿</div>
   </div>
 
   <div id="series-charts"></div>
@@ -90,7 +90,7 @@
 const NAMES={social_financing:"社会融资规模增量",new_yuan_loans:"新增人民币贷款",household_loans_monthly:"居民贷款单月增减",m2_yoy:"M2 同比",phone_shipments:"国内手机出货量",sme_quarterly_revenue:"中小微季度营业额"};
 const UNITS={social_financing:"万亿元",new_yuan_loans:"亿元",household_loans_monthly:"亿元",m2_yoy:"%",phone_shipments:"万部",sme_quarterly_revenue:"万元/季度"};
 
-async function loadJSON(p){const r=await fetch(p);if(!r.ok)throw new Error(p+" "+r.status);return r.json();}
+async function loadJSON(p){const r=await fetch(p+"?v="+Date.now());if(!r.ok)throw new Error(p+" "+r.status);return r.json();}
 
 function drawChart(series){
   const cv=document.getElementById("sme-chart"),ctx=cv.getContext("2d");
