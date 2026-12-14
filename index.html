@@ -119,6 +119,9 @@ function drawChart(series){
   ctx.fillText("最高 "+peak.quarter+" "+peak.avg_revenue_wan+"万",x(series.indexOf(peak))-110,y(peak.avg_revenue_wan)-24);
   ctx.fillStyle="#f85149";
   ctx.fillText(last.avg_revenue_wan+"万",x(series.length-1)-70,y(last.avg_revenue_wan)-24);
+  const trough=series.reduce((a,b)=>b.avg_revenue_wan<a.avg_revenue_wan?b:a);
+  ctx.fillStyle="#d29922";ctx.font="bold 25px sans-serif";
+  ctx.fillText("低点 "+trough.quarter+" "+trough.avg_revenue_wan+"万",x(series.indexOf(trough))-120,y(trough.avg_revenue_wan)+44);
 }
 
 (async()=>{
@@ -188,6 +191,12 @@ function drawChart(series){
     ctx.fillText("2026-11 3.38万亿",x(s.length-1)-210,y(vals[vals.length-1])-22);
     ctx.fillStyle="#8b949e";ctx.font="22px sans-serif";
     ctx.fillText("1978 1.67亿美元",x(0)+6,y(0)-64);
+    // 整数万亿突破节点
+    const MILESTONES={"2006":"2006 破1万亿·超日本居全球第一","2009":"2009 破2万亿","2011":"2011 破3万亿","2016":"2015-16 两年减约8300亿"};
+    ctx.font="bold 23px sans-serif";
+    s.forEach((d,i)=>{const t=MILESTONES[d.period];if(!t)return;
+      ctx.fillStyle="#d29922";ctx.beginPath();ctx.arc(x(i),y(vals[i]),8,0,7);ctx.fill();
+      ctx.fillText(t,x(i)-ctx.measureText(t).width/2,y(vals[i])-30);});
   }catch(e){document.getElementById("fx-meta").textContent="数据加载失败："+e.message;}
 
   try{
@@ -230,6 +239,9 @@ function drawChart(series){
           ctx.fillStyle=c;ctx.fillText("■ "+name,padL+li*140,34);
         });
         ind.series.forEach((p,i)=>label({label:p.period.slice(5)+"月"},i));
+        ctx.font="bold 23px sans-serif";ctx.fillStyle="#d29922";
+        ctx.fillText("上海七连负",cx(3)-70,y(-6.3)+52);
+        ctx.fillText("北京9月+10.3%→10月-12.08%急转",cx(5)-190,y(10.3)-34);
       }else{
         const vals=ind.series.map(p=>p.value);
         const max=Math.max(...vals)*1.18;
@@ -259,6 +271,15 @@ function drawChart(series){
             ctx.fillText(c,cx(i)-ctx.measureText(c).width/2,y(p.value)-40);}
           label(p,i);
         });
+        const ANN={land_sale_revenue_annual:{"2021":"峰值 8.71万亿","2025":"较峰值腰斩过半"},
+          tax_revenue_annual:{"2023":"峰值 18.11万亿"},
+          total_fiscal_revenue_annual:{"2021":"首破30万亿"},
+          total_fiscal_expenditure_annual:{"2025":"首破40万亿"},
+          mobile_phone_shipments:{"2025-10":"峰值 3226.7万部","2026-11":"同比-30.7%"}}[ind.id]||{};
+        ctx.font="bold 23px sans-serif";ctx.fillStyle="#d29922";
+        ind.series.forEach((p,i)=>{const t=ANN[p.period];if(!t)return;
+          ctx.beginPath();ctx.arc(cx(i),y(p.value),8,0,7);ctx.fill();
+          ctx.fillText(t,cx(i)-ctx.measureText(t).width/2,y(p.value)-52);});
         if(ind.chart==="stacked_bar"){
           ctx.fillStyle="#2e6da4";ctx.fillText("■ 一般公共预算",padL,34);
           ctx.fillStyle="#7fb069";ctx.fillText("■ 政府性基金",padL+230,34);
