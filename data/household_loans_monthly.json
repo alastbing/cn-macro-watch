@@ -1,0 +1,84 @@
+{
+  "indicator": "household_loans_monthly",
+  "name": "居民贷款单月增减",
+  "unit": "亿元",
+  "source": "中国人民银行金融统计数据，单月值由累计值相减得出",
+  "notes": [
+    "2026-08、2026-09 分项为约数。",
+    "负值表示居民净偿还。"
+  ],
+  "series": [
+    {
+      "month": "2025-12",
+      "short_term": -1023,
+      "medium_long_term": 100,
+      "total": -923
+    },
+    {
+      "month": "2026-01",
+      "short_term": 1097,
+      "medium_long_term": 3469,
+      "total": 4566
+    },
+    {
+      "month": "2026-02",
+      "short_term": -4693,
+      "medium_long_term": -1815,
+      "total": -6508
+    },
+    {
+      "month": "2026-03",
+      "short_term": 1956,
+      "medium_long_term": 2953,
+      "total": 4909
+    },
+    {
+      "month": "2026-04",
+      "short_term": -4462,
+      "medium_long_term": -3408,
+      "total": -7870
+    },
+    {
+      "month": "2026-05",
+      "short_term": -840,
+      "medium_long_term": -571,
+      "total": -1411
+    },
+    {
+      "month": "2026-06",
+      "short_term": 1061,
+      "medium_long_term": 1584,
+      "total": 2645
+    },
+    {
+      "month": "2026-07",
+      "short_term": -3400,
+      "medium_long_term": -1202,
+      "total": -4602
+    },
+    {
+      "month": "2026-08",
+      "short_term": -1219,
+      "medium_long_term": -822,
+      "total": -2041
+    },
+    {
+      "month": "2026-09",
+      "short_term": -900,
+      "medium_long_term": 874,
+      "total": -26
+    },
+    {
+      "month": "2026-10",
+      "short_term": -2700,
+      "medium_long_term": -1563,
+      "total": -4263
+    },
+    {
+      "month": "2026-11",
+      "short_term": -2300,
+      "medium_long_term": -1157,
+      "total": -3457
+    }
+  ]
+}

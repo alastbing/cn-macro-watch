@@ -47,6 +47,15 @@
   </div>
 
   <div class="card">
+    <h2>居民贷款单月增减</h2>
+    <div class="meta">短期 vs 中长期 · 中国人民银行，单月值由累计值相减得出 · 负值=净偿还</div>
+    <div class="big" id="hh-big">—</div>
+    <div class="meta" id="hh-meta"></div>
+    <canvas id="hh-chart" width="1800" height="560"></canvas>
+    <div class="meta"><span style="color:#58a6ff">■</span> 短期贷款　<span style="color:#d29922">■</span> 中长期贷款　2026-08、09 分项为约数</div>
+  </div>
+
+  <div class="card">
     <h2>最新发布</h2>
     <div class="grid" id="cards" style="margin-top:12px"></div>
   </div>
@@ -108,6 +117,30 @@ function drawChart(series){
     drawChart(s);
     document.getElementById("sme-notes").textContent="口径注记："+sme.notes.join(" ");
   }catch(e){document.getElementById("sme-meta").textContent="数据加载失败："+e.message;}
+
+  try{
+    const hh=await loadJSON("data/household_loans_monthly.json");
+    const s=hh.series,last=s[s.length-1];
+    document.getElementById("hh-big").innerHTML=last.total+' <small>亿元 · '+last.month+'</small>';
+    document.getElementById("hh-meta").textContent="短期 "+last.short_term+" 亿元 · 中长期 "+last.medium_long_term+" 亿元 · 前 11 月累计减少 1.8 万亿元";
+    const cv=document.getElementById("hh-chart"),ctx=cv.getContext("2d");
+    const W=cv.width,H=cv.height,padL=110,padR=30,padT=40,padB=70;
+    const vals=s.flatMap(d=>[d.short_term,d.medium_long_term]);
+    const max=Math.max(...vals,0)*1.15,min=Math.min(...vals,0)*1.15;
+    const y=v=>padT+(H-padT-padB)*(1-(v-min)/(max-min));
+    const slot=(W-padL-padR)/s.length,bw=slot*0.32;
+    ctx.font="22px sans-serif";
+    [min,0,max].forEach(v=>{ctx.strokeStyle=v===0?"#8b949e":"#30363d";ctx.beginPath();
+      ctx.moveTo(padL,y(v));ctx.lineTo(W-padR,y(v));ctx.stroke();
+      ctx.fillStyle="#8b949e";ctx.fillText(Math.round(v),10,y(v)+8);});
+    s.forEach((d,i)=>{
+      const cx=padL+slot*i+slot/2;
+      [["short_term","#58a6ff",-bw-2],["medium_long_term","#d29922",2]].forEach(([k,c,off])=>{
+        ctx.fillStyle=c;const top=y(Math.max(d[k],0)),bot=y(Math.min(d[k],0));
+        ctx.fillRect(cx+off,top,bw,Math.max(bot-top,2));});
+      if(i%2===0||i===s.length-1){ctx.fillStyle="#8b949e";ctx.fillText(d.month.slice(2),cx-34,H-24);}
+    });
+  }catch(e){document.getElementById("hh-meta").textContent="数据加载失败："+e.message;}
 
   try{
     const tl=await loadJSON("data/timeline.json");
