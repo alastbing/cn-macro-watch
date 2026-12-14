@@ -44,7 +44,8 @@
           "shanghai_yoy": -4.5,
           "beijing_yoy": -12.08
         }
-      ]
+      ],
+      "key_nodes": "上海2026年4月转负、8月谷底-6.7%、七连负；北京9月年内首正+10.3%、10月最大跌幅-12.08%"
     },
     {
       "id": "land_sale_revenue_annual",
@@ -92,7 +93,8 @@
           "label": "2026 1-10月",
           "partial": true
         }
-      ]
+      ],
+      "key_nodes": "2021峰值8.71万亿、2022转降-23%、2025跌破峰值一半"
     },
     {
       "id": "tax_revenue_annual",
@@ -149,7 +151,8 @@
           "partial": true,
           "budget_completion_pct": 89.6
         }
-      ]
+      ],
+      "key_nodes": "2022转降、2023见顶18.11万亿"
     },
     {
       "id": "total_fiscal_revenue_annual",
@@ -215,7 +218,8 @@
           "general_public_budget": 19.57,
           "government_fund": 2.91
         }
-      ]
+      ],
+      "key_nodes": "2021首破30万亿"
     },
     {
       "id": "total_fiscal_expenditure_annual",
@@ -281,7 +285,8 @@
           "general_public_budget": 22.8,
           "government_fund": 6.97
         }
-      ]
+      ],
+      "key_nodes": "2021唯一回落、2025首破40万亿"
     },
     {
       "id": "mobile_phone_shipments",
@@ -406,7 +411,8 @@
           "value": 2090.3,
           "approx": false
         }
-      ]
+      ],
+      "key_nodes": "2025-10峰值3226.7万部、2026-07谷底约1675万部、2026-11同比-30.7%"
     }
   ]
 }

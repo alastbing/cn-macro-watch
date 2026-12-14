@@ -103,6 +103,12 @@ function drawChart(series){
   for(let g=0;g<=4;g++){const v=min+(max-min)*g/4,yy=y(v);
     ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(W-padR,yy);ctx.stroke();
     ctx.fillText(v.toFixed(0),30,yy+8);}
+  ctx.strokeStyle="#d29922";ctx.setLineDash([10,8]);ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(padL,y(10));ctx.lineTo(W-padR,y(10));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#d29922";ctx.font="bold 22px sans-serif";ctx.fillText("10万元关口",W-padR-150,y(10)-12);
+  const brk=series.find(s=>s.quarter==="2026Q1");
+  if(brk){ctx.fillStyle="#d29922";ctx.beginPath();ctx.arc(x(series.indexOf(brk)),y(brk.avg_revenue_wan),8,0,7);ctx.fill();
+    ctx.fillText("2026Q1 首破10万",x(series.indexOf(brk))-190,y(brk.avg_revenue_wan)-26);}
   ctx.beginPath();ctx.strokeStyle="#58a6ff";ctx.lineWidth=4;
   series.forEach((s,i)=>{i?ctx.lineTo(x(i),y(s.avg_revenue_wan)):ctx.moveTo(x(i),y(s.avg_revenue_wan));});
   ctx.stroke();
@@ -153,13 +159,18 @@ function drawChart(series){
     [min,0,max].forEach(v=>{ctx.strokeStyle=v===0?"#8b949e":"#30363d";ctx.beginPath();
       ctx.moveTo(padL,y(v));ctx.lineTo(W-padR,y(v));ctx.stroke();
       ctx.fillStyle="#8b949e";ctx.fillText(Math.round(v),10,y(v)+8);});
+    ctx.font="bold 23px sans-serif";ctx.fillStyle="#d29922";
+    const annHH={"2026-01":"中长贷峰值","2026-02":"短贷最深","2026-04":"双降最深 -7870亿"};
     s.forEach((d,i)=>{
       const cx=padL+slot*i+slot/2;
       [["short_term","#58a6ff",-bw-2],["medium_long_term","#d29922",2]].forEach(([k,c,off])=>{
         ctx.fillStyle=c;const top=y(Math.max(d[k],0)),bot=y(Math.min(d[k],0));
         ctx.fillRect(cx+off,top,bw,Math.max(bot-top,2));});
       if(i%2===0||i===s.length-1){ctx.fillStyle="#8b949e";ctx.fillText(d.month.slice(2),cx-34,H-24);}
+      const t=annHH[d.month];
+      if(t){ctx.fillStyle="#d29922";ctx.fillText(t,cx-ctx.measureText(t).width/2,y(Math.min(d.short_term,d.medium_long_term))+44);}
     });
+    ctx.fillStyle="#d29922";ctx.fillText("7-11月连续五个月净偿还",padL+slot*6,H-52);
   }catch(e){document.getElementById("hh-meta").textContent="数据加载失败："+e.message;}
 
   try{
@@ -177,6 +188,9 @@ function drawChart(series){
     ctx.font="22px sans-serif";
     [0,1,2,3,4].forEach(v=>{ctx.strokeStyle="#30363d";ctx.beginPath();ctx.moveTo(padL,y(v));ctx.lineTo(W-padR,y(v));ctx.stroke();
       ctx.fillStyle="#8b949e";ctx.fillText(v+"万亿",8,y(v)+8);});
+    [1,2,3].forEach(v=>{ctx.strokeStyle="#d29922";ctx.setLineDash([10,8]);ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(padL,y(v));ctx.lineTo(W-padR,y(v));ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle="#d29922";ctx.font="bold 22px sans-serif";ctx.fillText(v+"万亿关口",W-padR-150,y(v)-12);});
     ctx.beginPath();ctx.strokeStyle="#f85149";ctx.lineWidth=4;
     s.forEach((d,i)=>{i?ctx.lineTo(x(i),y(vals[i])):ctx.moveTo(x(i),y(vals[i]));});
     ctx.stroke();
@@ -192,7 +206,7 @@ function drawChart(series){
     ctx.fillStyle="#8b949e";ctx.font="22px sans-serif";
     ctx.fillText("1978 1.67亿美元",x(0)+6,y(0)-64);
     // 整数万亿突破节点
-    const MILESTONES={"2006":"2006 破1万亿·超日本居全球第一","2009":"2009 破2万亿","2011":"2011 破3万亿","2016":"2015-16 两年减约8300亿"};
+    const MILESTONES={"2006":"2006 破1万亿·超日本居全球第一","2009":"2009 破2万亿","2011":"2011 破3万亿","2016":"2016 险守3万亿·两年减约8300亿"};
     ctx.font="bold 23px sans-serif";
     s.forEach((d,i)=>{const t=MILESTONES[d.period];if(!t)return;
       ctx.fillStyle="#d29922";ctx.beginPath();ctx.arc(x(i),y(vals[i]),8,0,7);ctx.fill();
@@ -211,7 +225,8 @@ function drawChart(series){
       card.innerHTML="<h2>"+ind.name+'</h2><div class="meta">'+ind.source+"</div>"+
         '<div class="big">'+bigVal+"</div>"+
         '<canvas width="1800" height="520"></canvas><div class="meta">'+
-        (Array.isArray(ind.notes)?ind.notes.join(" "):(ind.notes||""))+"</div>";
+        (Array.isArray(ind.notes)?ind.notes.join(" "):(ind.notes||""))+"</div>"+
+        (ind.key_nodes?'<div class="meta" style="color:#f85149;font-weight:600">关键节点：'+ind.key_nodes+"</div>":"");
       host.appendChild(card);
       const cv=card.querySelector("canvas"),ctx=cv.getContext("2d");
       const W=cv.width,H=cv.height,padL=110,padR=30,padT=60,padB=80;
@@ -241,7 +256,9 @@ function drawChart(series){
         ind.series.forEach((p,i)=>label({label:p.period.slice(5)+"月"},i));
         ctx.font="bold 23px sans-serif";ctx.fillStyle="#d29922";
         ctx.fillText("上海4月转负·七连负",cx(2)-110,y(-5.5)+52);
-        ctx.fillText("北京9月+10.3%→10月-12.08%急转",cx(5)-190,y(10.3)-34);
+        ctx.fillText("北京9月年内首正+10.3%",cx(5)-170,y(10.3)-34);
+        ctx.fillText("北京10月最大跌幅-12.08%",cx(6)-300,y(-12.08)+52);
+        ctx.fillText("上海8月谷底-6.7%",cx(4)-110,y(-6.7)+52);
       }else{
         const vals=ind.series.map(p=>p.value);
         const max=Math.max(...vals)*1.18;
@@ -271,6 +288,14 @@ function drawChart(series){
             ctx.fillText(c,cx(i)-ctx.measureText(c).width/2,y(p.value)-40);}
           label(p,i);
         });
+        const THR={land_sale_revenue_annual:[4.355,"峰值一半 4.36万亿"],
+          total_fiscal_revenue_annual:[30,"30万亿关口"],
+          total_fiscal_expenditure_annual:[40,"40万亿关口"],
+          mobile_phone_shipments:[3000,"3000万部关口"]}[ind.id];
+        if(THR){ctx.strokeStyle="#d29922";ctx.setLineDash([10,8]);ctx.lineWidth=2;
+          ctx.beginPath();ctx.moveTo(padL,y(THR[0]));ctx.lineTo(W-padR,y(THR[0]));ctx.stroke();ctx.setLineDash([]);
+          ctx.fillStyle="#d29922";ctx.font="bold 22px sans-serif";
+          ctx.fillText(THR[1],W-padR-ctx.measureText(THR[1]).width-10,y(THR[0])-12);}
         const ANN={land_sale_revenue_annual:{"2021":"峰值 8.71万亿","2022":"转降-23%","2025":"跌破峰值一半"},
           tax_revenue_annual:{"2022":"转降","2023":"见顶 18.11万亿"},
           total_fiscal_revenue_annual:{"2021":"首破30万亿"},
