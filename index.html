@@ -205,7 +205,7 @@ function drawChart(series){
       card.innerHTML="<h2>"+(TITLES[ind.id]||ind.name)+'</h2><div class="meta">'+ind.source+"</div>"+
         '<div class="big">'+(isRetail?(last.yoy_pct>0?"+":"")+last.yoy_pct+"%":last.value)+
         ' <small>'+(isRetail?"同比":ind.unit)+" · "+last.period+"</small></div>"+
-        '<canvas width="1800" height="480"></canvas><div class="meta">'+(ind.notes||[]).join(" ")+"</div>";
+        '<canvas width="1800" height="480"></canvas><div class="meta">'+(Array.isArray(ind.notes)?ind.notes.join(" "):(ind.notes||""))+"</div>";
       host.appendChild(card);
       const cv=card.querySelector("canvas"),ctx=cv.getContext("2d");
       const W=cv.width,H=cv.height,padL=110,padR=30,padT=40,padB=70;
