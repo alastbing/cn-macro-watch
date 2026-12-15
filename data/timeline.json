@@ -1,5 +1,35 @@
 [
   {
+    "indicator": "retail_sales",
+    "period": "2026-11",
+    "actual": 0.5,
+    "expected": 1.0,
+    "expected_source": "路透调查",
+    "deviation_pct": -50.0,
+    "alert": true,
+    "note": "社会消费品零售总额同比+0.5%，低于预期+1.0%（偏离-0.5个百分点）"
+  },
+  {
+    "indicator": "fixed_asset_investment",
+    "period": "2026-01-11",
+    "actual": -8.9,
+    "expected": -8.2,
+    "expected_source": "路透调查",
+    "deviation_pct": null,
+    "alert": true,
+    "note": "固定资产投资1-11月累计同比-8.9%，低于预期-8.2%（偏离-0.7个百分点）"
+  },
+  {
+    "indicator": "industrial_output",
+    "period": "2026-11",
+    "actual": 4.6,
+    "expected": 5.0,
+    "expected_source": "路透调查",
+    "deviation_pct": -8.0,
+    "alert": false,
+    "note": "规模以上工业增加值同比+4.6%，预期+5.0%"
+  },
+  {
     "indicator": "sme_quarterly_revenue",
     "period": "2026Q3",
     "actual": 9.3,
