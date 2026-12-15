@@ -63,3 +63,11 @@ python -m cn_macro_watch timeline
 ## 许可证 / License
 
 MIT
+
+## Agent Skill：macro-data-watch（无需写代码）
+
+本仓库内置一个可直接给 AI 智能体读取的 Skill：[`skills/macro-data-watch/SKILL.md`](skills/macro-data-watch/SKILL.md)。
+
+**其他人如何直接使用**：把该 Skill 装进你的智能体（复制 `skills/macro-data-watch/` 到智能体的 skills 目录，或让智能体读取本仓库），然后用一句话告诉它盯哪些指标——智能体就会按 Skill 里的规则自行完成官方数据抓取、预期对照、偏离阈值告警、时间线去重、图表关键节点标注与镜像一致性核对。**全程无需自行写代码、无需跑脚本**，Skill 就是一份智能体读得懂的说明书。
+
+**No code required**: install [`skills/macro-data-watch/SKILL.md`](skills/macro-data-watch/SKILL.md) into your AI agent and tell it which indicators to watch. The agent reads the skill and does the fetching, expectation comparison, threshold alerting, timeline keeping, chart annotation, and mirror-consistency checking itself.
