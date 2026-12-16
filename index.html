@@ -221,8 +221,9 @@ function drawChart(series){
     ks.indicators.forEach(ind=>{
       const last=ind.series[ind.series.length-1];
       const card=document.createElement("div");card.className="card";
+      const lastOf=k=>{for(let i=ind.series.length-1;i>=0;i--){if(ind.series[i][k]!==null)return ind.series[i];}return last;};
       const bigVal=ind.chart==="dual_line"
-        ? "上海 "+last.shanghai_yoy+"% · 北京 "+last.beijing_yoy+"%"
+        ? "上海"+lastOf("shanghai_yoy").period.slice(5).replace(/^0/,"")+"月 "+lastOf("shanghai_yoy").shanghai_yoy+"% · 北京"+lastOf("beijing_yoy").period.slice(5).replace(/^0/,"")+"月 "+lastOf("beijing_yoy").beijing_yoy+"%"
         : last.value+' <small>'+ind.unit+" · "+(last.label||last.period)+"</small>";
       card.innerHTML="<h2>"+ind.name+' <button class="dl" onclick="dlChart(\''+ind.id+'-chart\',\''+ind.name+'\')">下载</button></h2><div class="meta">'+ind.source+"</div>"+
         '<div class="big">'+bigVal+"</div>"+
