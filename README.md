@@ -25,6 +25,7 @@ A monitoring tool for Chinese macro indicators: tracks released values against m
 | 社零/工业增加值/固定资产投资 | 统计局 | 月 | vs 首席调研预期 |
 | 中小微季度营业额 | 北大《中国小微经营者调查》 | 季 | 小微经营者平均季度营业收入，2020Q4–2026Q3 全序列在 `data/sme_quarterly_revenue.json` |
 | 外汇储备 | 外汇局 | 月 | |
+| 全国法拍房挂拍量 | 中指研究院 CREIS 法拍数据库 | 月（年度柱） | 355城、全部物业类型、同一标的物剔重；2021–2025 全年柱 + 当年累计未满年度柱，法拍≠断供 |
 
 ## 用法 / Usage
 
@@ -46,6 +47,8 @@ python -m cn_macro_watch timeline
 - 居民贷款单月值：央行只公布累计值，单月 = 本月累计 − 上月累计；分项（短期/中长期）同理，个别月份为约数时会标注。
 - 预期值来源须注明（路透/金十/第一财经首席调研等），口径不同时写清区间。
 - 告警阈值默认实际偏离预期 ±30%；新增贷款等小基数指标同时报告在调查区间中的位置，避免百分比放大误导。
+- 法拍房挂拍量：中指研究院 CREIS 口径（355城、全部物业类型、同一标的物跨平台跨拍次剔重计1件），住宅约占一半，法拍不等于断供；2023年79.6万套为初版口径（后修订77.5万套），当年柱为1–11月新上拍、未满年度与全年不可比；2017–2020年无同口径可信序列，不拼接。随中指法拍月报每月更新当年柱。
+- Foreclosure listings use the China Index Academy (CREIS) definition: 355 cities, all property types, each asset counted once across platforms and auction rounds; residential is about half, and judicial auction does not equal mortgage default. The current-year bar is year-to-date new listings and is not comparable with full years; updated monthly with the CREIS report.
 
 ## 更新策略 / Update strategy
 

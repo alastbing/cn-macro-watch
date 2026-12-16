@@ -303,7 +303,8 @@ function drawChart(series){
           tax_revenue_annual:{"2022":"转降","2023":"见顶 18.11万亿"},
           total_fiscal_revenue_annual:{"2021":"首破30万亿"},
           total_fiscal_expenditure_annual:{"2021":"唯一回落","2025":"首破40万亿"},
-          mobile_phone_shipments:{"2025-10":"峰值 3226.7万部","2026-07":"谷底 约1675万部","2026-11":"同比-30.7%"}}[ind.id]||{};
+          mobile_phone_shipments:{"2025-10":"峰值 3226.7万部","2026-07":"谷底 约1675万部","2026-11":"同比-30.7%"},
+          foreclosure_listings_annual:{"2023":"峰值 79.6万套","2025":"回落 71.9万套","2026":"1-11月已接近2025全年 +31.1%"}}[ind.id]||{};
         ctx.font="bold 23px sans-serif";ctx.fillStyle="#d29922";
         ind.series.forEach((p,i)=>{const t=ANN[p.period];if(!t)return;
           ctx.beginPath();ctx.arc(cx(i),y(p.value),8,0,7);ctx.fill();
