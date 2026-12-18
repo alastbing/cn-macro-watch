@@ -236,23 +236,23 @@ function drawChart(series){
     const ks=await loadJSON("data/key_series.json");
     const host=document.getElementById("series-charts");
     ks.indicators.forEach(ind=>{
-      const last=ind.series[ind.series.length-1];
+      const last=ind.series?ind.series[ind.series.length-1]:null;
       const card=document.createElement("div");card.className="card";
       const lastOf=k=>{for(let i=ind.series.length-1;i>=0;i--){if(ind.series[i][k]!==null)return ind.series[i];}return last;};
       const bigVal=ind.id==="four_budget_gap_annual"
-        ? '10.6 <small>万亿元 · 2025年收支缺口</small>'
+        ? '7.1 <small>万亿元 · 2025年一般公共预算缺口（四账分开列示）</small>'
         : ind.chart==="dual_line"
         ? "上海"+lastOf("shanghai_yoy").period.slice(5).replace(/^0/,"")+"月 "+lastOf("shanghai_yoy").shanghai_yoy+"% · 北京"+lastOf("beijing_yoy").period.slice(5).replace(/^0/,"")+"月 "+lastOf("beijing_yoy").beijing_yoy+"%"
         : last.value+' <small>'+ind.unit+" · "+(last.label||last.period)+"</small>";
       card.innerHTML="<h2>"+ind.name+' <button class="dl" onclick="dlChart(\''+ind.id+'-chart\',\''+ind.name+'\')">下载</button></h2><div class="meta">'+ind.source+"</div>"+
         '<div class="big">'+bigVal+"</div>"+
-        '<canvas id="'+ind.id+'-chart" width="1800" height="520"></canvas><div class="meta">'+
+        '<canvas id="'+ind.id+'-chart" width="1800" height="'+(ind.chart==="four_budget_panels"?1040:520)+'"></canvas><div class="meta">'+
         (Array.isArray(ind.notes)?ind.notes.join(" "):(ind.notes||""))+"</div>"+
         (ind.key_nodes?'<div class="meta" style="color:#f85149;font-weight:600">关键节点：'+ind.key_nodes+"</div>":"");
       host.appendChild(card);
       const cv=card.querySelector("canvas"),ctx=cv.getContext("2d");
       const W=cv.width,H=cv.height,padL=110,padR=30,padT=60,padB=80;
-      const n=ind.series.length,slot=(W-padL-padR)/n;
+      const n=ind.series?ind.series.length:6,slot=(W-padL-padR)/n;
       const cx=i=>padL+slot*i+slot/2;
       ctx.font="22px sans-serif";
       const label=(p,i)=>{ctx.fillStyle="#8b949e";
@@ -281,42 +281,56 @@ function drawChart(series){
         ctx.fillText("北京9月年内首正+10.3%",cx(5)-170,y(10.3)-34);
         ctx.fillText("北京10月最大跌幅-12.08%",cx(6)-300,y(-12.08)+52);
         ctx.fillText("上海8月谷底-6.7%",cx(4)-110,y(-6.7)+52);
-      }else if(ind.chart==="grouped_bar_line"){
-        const max=60;
-        const y=v=>padT+(H-padT-padB)*(1-v/max);
-        [0,20,40,60].forEach(v=>{ctx.strokeStyle="#30363d";ctx.beginPath();
-          ctx.moveTo(padL,y(v));ctx.lineTo(W-padR,y(v));ctx.stroke();
-          ctx.fillStyle="#8b949e";ctx.fillText(v,20,y(v)+8);});
-        const bw=Math.min(slot*0.30,64);
-        ind.series.forEach((p,i)=>{
-          ctx.fillStyle=p.estimate?"#7fb3e0":"#2e7fc2";
-          ctx.fillRect(cx(i)-bw-3,y(p.revenue),bw,y(0)-y(p.revenue));
-          ctx.fillStyle=p.estimate?"#f0c08a":"#e08a2e";
-          ctx.fillRect(cx(i)+3,y(p.expenditure),bw,y(0)-y(p.expenditure));
-          ctx.fillStyle="#e6edf3";ctx.font="bold 24px sans-serif";
-          const r=p.revenue.toFixed(1),e=p.expenditure.toFixed(1);
-          ctx.fillText(r,cx(i)-bw/2-3-ctx.measureText(r).width/2,y(p.revenue)-12);
-          ctx.fillText(e,cx(i)+bw/2+3-ctx.measureText(e).width/2,y(p.expenditure)-12);
-          ctx.font="22px sans-serif";label(p,i);
+      }else if(ind.chart==="four_budget_panels"){
+        // 四本账分开列示 2x2 小图：蓝柱收入/橙柱支出/红线缺口或结余，2026预算浅色+虚线
+        const pw=W/2,ph=H/2;
+        ind.panels.forEach((panel,pi)=>{
+          const ox=(pi%2)*pw,oy=Math.floor(pi/2)*ph;
+          const pL=ox+80,pR=ox+pw-24,pT=oy+86,pB=oy+ph-64;
+          const dec=panel.decimals||1;
+          const maxV=Math.max(...panel.series.flatMap(p=>[p.revenue,p.expenditure]))*1.18;
+          const y=v=>pB-(pB-pT)*v/maxV;
+          const slot2=(pR-pL)/panel.series.length;
+          const cx2=i=>pL+slot2*i+slot2/2;
+          ctx.font="bold 27px sans-serif";ctx.fillStyle="#e6edf3";
+          ctx.fillText(panel.name+"（"+panel.balance_label+"）",ox+24,oy+40);
+          ctx.font="21px sans-serif";
+          ctx.fillStyle="#2e7fc2";ctx.fillText("■ 收入",ox+pw-330,oy+40);
+          ctx.fillStyle="#e08a2e";ctx.fillText("■ 支出",ox+pw-235,oy+40);
+          ctx.fillStyle="#f85149";ctx.fillText("— "+panel.balance_label,ox+pw-140,oy+40);
+          [0,maxV/2].forEach(v=>{ctx.strokeStyle="#30363d";ctx.beginPath();
+            ctx.moveTo(pL,y(v));ctx.lineTo(pR,y(v));ctx.stroke();
+            ctx.fillStyle="#8b949e";ctx.font="20px sans-serif";
+            const t=v.toFixed(dec);ctx.fillText(t,pL-ctx.measureText(t).width-8,y(v)+7);});
+          const bw=Math.min(slot2*0.30,44);
+          panel.series.forEach((p,i)=>{
+            ctx.fillStyle=p.estimate?"#7fb3e0":"#2e7fc2";
+            ctx.fillRect(cx2(i)-bw-2,y(p.revenue),bw,y(0)-y(p.revenue));
+            ctx.fillStyle=p.estimate?"#f0c08a":"#e08a2e";
+            ctx.fillRect(cx2(i)+2,y(p.expenditure),bw,y(0)-y(p.expenditure));
+            ctx.fillStyle="#e6edf3";ctx.font="bold 21px sans-serif";
+            const r=p.revenue.toFixed(dec),e=p.expenditure.toFixed(dec);
+            ctx.fillText(r,cx2(i)-bw/2-2-ctx.measureText(r).width/2,y(p.revenue)-9);
+            ctx.fillText(e,cx2(i)+bw/2+2-ctx.measureText(e).width/2,y(p.expenditure)-9);
+            ctx.fillStyle="#8b949e";ctx.font="20px sans-serif";
+            const t=p.label||p.period;
+            ctx.fillText(t,cx2(i)-ctx.measureText(t).width/2,oy+ph-22);
+          });
+          ctx.strokeStyle="#f85149";ctx.lineWidth=3.5;ctx.beginPath();
+          panel.series.slice(0,-1).forEach((p,i)=>{i?ctx.lineTo(cx2(i),y(p.value)):ctx.moveTo(cx2(i),y(p.value));});
+          ctx.stroke();
+          ctx.setLineDash([9,7]);ctx.beginPath();
+          const a=panel.series[panel.series.length-2],b=panel.series[panel.series.length-1];
+          ctx.moveTo(cx2(panel.series.length-2),y(a.value));
+          ctx.lineTo(cx2(panel.series.length-1),y(b.value));ctx.stroke();ctx.setLineDash([]);
+          panel.series.forEach((p,i)=>{
+            ctx.beginPath();ctx.fillStyle="#f85149";ctx.arc(cx2(i),y(p.value),6.5,0,7);ctx.fill();
+            const t=p.value.toFixed(dec);ctx.font="bold 21px sans-serif";
+            const tw=ctx.measureText(t).width;
+            ctx.fillStyle="#ffffff";ctx.fillRect(cx2(i)-tw/2-8,y(p.value)-40,tw+16,30);
+            ctx.fillStyle="#c0392b";ctx.fillText(t,cx2(i)-tw/2,y(p.value)-18);
+          });
         });
-        // 缺口红线，最后一段虚线
-        ctx.strokeStyle="#f85149";ctx.lineWidth=4;ctx.beginPath();
-        ind.series.slice(0,-1).forEach((p,i)=>{i?ctx.lineTo(cx(i),y(p.value)):ctx.moveTo(cx(i),y(p.value));});
-        ctx.stroke();
-        ctx.setLineDash([10,8]);ctx.beginPath();
-        const a=ind.series[ind.series.length-2],b=ind.series[ind.series.length-1];
-        ctx.moveTo(cx(ind.series.length-2),y(a.value));ctx.lineTo(cx(ind.series.length-1),y(b.value));ctx.stroke();ctx.setLineDash([]);
-        ind.series.forEach((p,i)=>{
-          ctx.beginPath();ctx.fillStyle="#f85149";ctx.arc(cx(i),y(p.value),8,0,7);ctx.fill();
-          const t=p.value.toFixed(1);ctx.font="bold 24px sans-serif";
-          const tw=ctx.measureText(t).width;
-          ctx.fillStyle="#ffffff";ctx.fillRect(cx(i)-tw/2-10,y(p.value)-46,tw+20,34);
-          ctx.fillStyle="#c0392b";ctx.fillText(t,cx(i)-tw/2,y(p.value)-21);
-        });
-        ctx.font="22px sans-serif";
-        ctx.fillStyle="#2e7fc2";ctx.fillText("■ 财政收入",padL,34);
-        ctx.fillStyle="#e08a2e";ctx.fillText("■ 财政支出",padL+190,34);
-        ctx.fillStyle="#f85149";ctx.fillText("— 收支缺口（万亿元）",padL+380,34);
       }else{
         const vals=ind.series.map(p=>p.value);
         const max=Math.max(...vals)*1.18;

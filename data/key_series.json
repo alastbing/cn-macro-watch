@@ -295,52 +295,198 @@
     },
     {
       "id": "four_budget_gap_annual",
-      "name": "四本账收支缺口 · 年度",
+      "name": "四本账收支缺口 · 分账",
       "unit": "万亿元",
-      "chart": "grouped_bar_line",
-      "source": "财政部历年中央和地方预算执行情况与预算草案报告；2026年为估算（两本账估算+国资/社保2026年预算草案）",
-      "notes": "四本账毛口径简单加总（一般公共预算+政府性基金预算+国有资本经营预算+社会保险基金预算）；社保收入含财政补贴收入、国资/基金调入一般公共等内部划转未抵销，缺口为毛口径、小于两本账缺口主因社保当年结余（2025年社保结余1.46万亿元，两本账缺口12.7万亿元）。2021-2025为预算执行数；2026估算构成：两本账收入26.5/支出38.5万亿元为估算，国资0.80/0.29、社保13.09/11.81万亿元为2026年预算草案，与执行数不可直接比。",
-      "series": [
+      "chart": "four_budget_panels",
+      "source": "财政部历年中央和地方预算执行情况与预算草案报告；2021-2025执行数，2026预算草案数",
+      "notes": "四本账分开列示、不相加（2×2小图）：一般公共与政府性基金为缺口，国有资本经营与社会保险基金为结余（国资结余主要调入一般公共预算）。各账独立，内部划转不抵销（社保收入含财政补贴收入、国资调入一般公共）。2026为预算草案数（一般公共收220700亿/支300100亿、基金58076/118663亿、国资7966/2921亿、社保130890/118144亿，浅色柱+虚线），与执行数不可直接比。",
+      "key_nodes": "一般公共缺口4.4→7.1万亿（2025）、基金缺口1.6→5.5万亿；社保年年结余、2025结余1.46万亿，国资结余0.59万亿主要调入一般公共",
+      "panels": [
         {
-          "period": "2021",
-          "revenue": 40.05,
-          "expenditure": 45.05,
-          "value": 5.0
+          "key": "general_public",
+          "name": "一般公共预算",
+          "balance_label": "缺口",
+          "decimals": 1,
+          "series": [
+            {
+              "period": "2021",
+              "revenue": 20.25,
+              "expenditure": 24.63,
+              "value": 4.38
+            },
+            {
+              "period": "2022",
+              "revenue": 20.37,
+              "expenditure": 26.06,
+              "value": 5.69
+            },
+            {
+              "period": "2023",
+              "revenue": 21.68,
+              "expenditure": 27.46,
+              "value": 5.78
+            },
+            {
+              "period": "2024",
+              "revenue": 21.97,
+              "expenditure": 28.46,
+              "value": 6.49
+            },
+            {
+              "period": "2025",
+              "revenue": 21.6,
+              "expenditure": 28.74,
+              "value": 7.14
+            },
+            {
+              "period": "2026",
+              "revenue": 22.07,
+              "expenditure": 30.01,
+              "value": 7.94,
+              "label": "2026 预算",
+              "estimate": true
+            }
+          ]
         },
         {
-          "period": "2022",
-          "revenue": 38.88,
-          "expenditure": 46.6,
-          "value": 7.72
+          "key": "government_fund",
+          "name": "政府性基金预算",
+          "balance_label": "缺口",
+          "decimals": 1,
+          "series": [
+            {
+              "period": "2021",
+              "revenue": 9.8,
+              "expenditure": 11.37,
+              "value": 1.56
+            },
+            {
+              "period": "2022",
+              "revenue": 7.79,
+              "expenditure": 11.06,
+              "value": 3.27
+            },
+            {
+              "period": "2023",
+              "revenue": 7.07,
+              "expenditure": 10.13,
+              "value": 3.06
+            },
+            {
+              "period": "2024",
+              "revenue": 6.21,
+              "expenditure": 10.15,
+              "value": 3.94
+            },
+            {
+              "period": "2025",
+              "revenue": 5.77,
+              "expenditure": 11.29,
+              "value": 5.52
+            },
+            {
+              "period": "2026",
+              "revenue": 5.81,
+              "expenditure": 11.87,
+              "value": 6.06,
+              "label": "2026 预算",
+              "estimate": true
+            }
+          ]
         },
         {
-          "period": "2023",
-          "revenue": 40.57,
-          "expenditure": 47.85,
-          "value": 7.28
+          "key": "state_capital",
+          "name": "国有资本经营预算",
+          "balance_label": "结余",
+          "decimals": 2,
+          "series": [
+            {
+              "period": "2021",
+              "revenue": 0.52,
+              "expenditure": 0.26,
+              "value": 0.26
+            },
+            {
+              "period": "2022",
+              "revenue": 0.57,
+              "expenditure": 0.34,
+              "value": 0.23
+            },
+            {
+              "period": "2023",
+              "revenue": 0.67,
+              "expenditure": 0.33,
+              "value": 0.34
+            },
+            {
+              "period": "2024",
+              "revenue": 0.68,
+              "expenditure": 0.31,
+              "value": 0.37
+            },
+            {
+              "period": "2025",
+              "revenue": 0.85,
+              "expenditure": 0.26,
+              "value": 0.59
+            },
+            {
+              "period": "2026",
+              "revenue": 0.8,
+              "expenditure": 0.29,
+              "value": 0.51,
+              "label": "2026 预算",
+              "estimate": true
+            }
+          ]
         },
         {
-          "period": "2024",
-          "revenue": 40.75,
-          "expenditure": 49.53,
-          "value": 8.78
-        },
-        {
-          "period": "2025",
-          "revenue": 40.83,
-          "expenditure": 51.43,
-          "value": 10.6
-        },
-        {
-          "period": "2026",
-          "revenue": 40.39,
-          "expenditure": 50.61,
-          "value": 10.22,
-          "label": "2026 估算",
-          "estimate": true
+          "key": "social_insurance",
+          "name": "社会保险基金预算",
+          "balance_label": "结余",
+          "decimals": 1,
+          "series": [
+            {
+              "period": "2021",
+              "revenue": 9.47,
+              "expenditure": 8.79,
+              "value": 0.69
+            },
+            {
+              "period": "2022",
+              "revenue": 10.15,
+              "expenditure": 9.15,
+              "value": 1.01
+            },
+            {
+              "period": "2023",
+              "revenue": 11.15,
+              "expenditure": 9.93,
+              "value": 1.22
+            },
+            {
+              "period": "2024",
+              "revenue": 11.89,
+              "expenditure": 10.61,
+              "value": 1.29
+            },
+            {
+              "period": "2025",
+              "revenue": 12.6,
+              "expenditure": 11.14,
+              "value": 1.46
+            },
+            {
+              "period": "2026",
+              "revenue": 13.09,
+              "expenditure": 11.81,
+              "value": 1.27,
+              "label": "2026 预算",
+              "estimate": true
+            }
+          ]
         }
-      ],
-      "key_nodes": "2025年缺口10.6万亿为六年最高、2021年5.0万亿→2025年翻倍；收入六年横盘约40万亿、支出45.0→51.4万亿"
+      ]
     },
     {
       "id": "mobile_phone_shipments",
