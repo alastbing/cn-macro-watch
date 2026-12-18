@@ -116,7 +116,7 @@
     <button class="tax-close" id="tax-close" aria-label="关闭">×</button>
     <h3 id="tax-modal-title"></h3>
     <div class="meta" id="tax-modal-sub"></div>
-    <table><thead><tr><th>分项</th><th>金额（亿元）</th><th>同比</th></tr></thead>
+    <table><thead><tr><th>分项</th><th>金额（亿元）</th><th>增量（亿元）</th><th>同比</th></tr></thead>
     <tbody id="tax-modal-body"></tbody></table>
     <div class="meta" id="tax-modal-note" style="margin-top:10px"></div>
   </div>
@@ -126,19 +126,29 @@
 const TAX_ORDER=["国内增值税","国内消费税","企业所得税","个人所得税","进口货物增值税消费税","关税","车辆购置税","印花税","其中：证券交易印花税","资源税","房产税","城镇土地使用税","土地增值税","耕地占用税","契税","环境保护税","其他税收合计","城市维护建设税","出口退税"];
 function fmtYoy(v){if(v===null||v===undefined)return "—（新开征）";
   const c=v>=0?"#f85149":"#3fb950";return '<span style="color:'+c+'">'+(v>=0?"+":"")+v.toFixed(1)+"%</span>";}
+function taxInc(ind,period,name,amt,yoy){
+  const prevKey=String(Number(period)-1);
+  const prev=(period!=="2018"&&period!=="2026")?ind.breakdown.years[prevKey]:null;
+  if(prev){const p=name==="__total__"?prev.total[0]:(prev.items[name]||[])[0];
+    if(p!==undefined)return amt-p;}
+  if(yoy===null||yoy===undefined)return null;
+  return Math.round(amt-amt/(1+yoy/100));}
+function fmtInc(v){if(v===null||v===undefined)return "—";
+  const c=v>=0?"#f85149":"#3fb950";
+  return '<span style="color:'+c+'">'+(v>=0?"+":"−")+Math.abs(v).toLocaleString("zh-CN")+"</span>";}
 function openTaxBreakdown(ind,period){
   const key=period==="2026"?"2026-01-11":period;
   const d=ind.breakdown.years[key];if(!d)return;
   document.getElementById("tax-modal-title").textContent=
     (period==="2026"?"2026年1–11月":period+"年")+"税收分项";
   document.getElementById("tax-modal-sub").innerHTML=
-    "合计 "+d.total[0].toLocaleString("zh-CN")+" 亿元 · 同比 "+fmtYoy(d.total[1]);
+    "合计 "+d.total[0].toLocaleString("zh-CN")+" 亿元 · 增量 "+fmtInc(taxInc(ind,period,"__total__",d.total[0],d.total[1]))+" 亿元 · 同比 "+fmtYoy(d.total[1]);
   document.getElementById("tax-modal-body").innerHTML=TAX_ORDER.map(name=>{
     const it=d.items[name];if(!it)return "";
     const sub=name.startsWith("其中：");
     const amt=(name==="出口退税"?"−":"")+it[0].toLocaleString("zh-CN");
     const label=name==="出口退税"?"出口退税（扣减项）":name;
-    return "<tr><td"+(sub?' class="tax-sub"':"")+">"+label+"</td><td>"+amt+"</td><td>"+fmtYoy(it[1])+"</td></tr>";
+    return "<tr><td"+(sub?' class="tax-sub"':"")+">"+label+"</td><td>"+amt+"</td><td>"+fmtInc(taxInc(ind,period,name,it[0],it[1]))+"</td><td>"+fmtYoy(it[1])+"</td></tr>";
   }).join("");
   document.getElementById("tax-modal-note").textContent=ind.breakdown.note;
   document.getElementById("tax-modal").classList.add("open");
@@ -425,9 +435,9 @@ function drawChart(series){
           ctx.fillText(t,cx(i)-ctx.measureText(t).width/2,y(p.value)-52);});
 
         if(ind.id==="tax_revenue_annual"&&ind.breakdown){
-          cv.style.cursor="pointer";cv.title="点击柱子查看该年分项及同比";
+          cv.style.cursor="pointer";cv.title="点击柱子查看该年分项、增量及同比";
           cv.setAttribute("role","button");cv.setAttribute("tabindex","0");
-          cv.setAttribute("aria-label","全国税收收入柱状图，点击柱子查看该年分项及同比");
+          cv.setAttribute("aria-label","全国税收收入柱状图，点击柱子查看该年分项、增量及同比");
           const bars=ind.series.map((p,i)=>({period:p.period,x0:cx(i)-slot/2,x1:cx(i)+slot/2}));
           cv.addEventListener("click",e=>{
             const r=cv.getBoundingClientRect();
@@ -440,7 +450,7 @@ function drawChart(series){
               openTaxBreakdown(ind,ind.series[ind.series.length-1].period);}
           });
           const hint=document.createElement("div");hint.className="meta";
-          hint.textContent="点击柱子查看该年分项及同比";
+          hint.textContent="点击柱子查看该年分项、增量及同比";
           card.appendChild(hint);
         }
         if(ind.chart==="stacked_bar"){
