@@ -98,5 +98,15 @@
     "note": "11月末3.3842万亿美元，跌破3.4万亿；黄金储备7894万盎司连续25个月增持；下一次约2027-01-07",
     "deviation_pct": null,
     "alert": false
+  },
+  {
+    "indicator": "lpr_1y",
+    "period": "2026-12",
+    "actual": 3.0,
+    "expected": 3.0,
+    "expected_source": "路透调查26家机构",
+    "deviation_pct": 0.0,
+    "alert": false,
+    "note": "12月LPR 1年期3.00%、5年期以上3.50%，均与上月持平，连续第19个月不变；下一次报价2027-01-20"
   }
 ]
