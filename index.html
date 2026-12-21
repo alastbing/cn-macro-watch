@@ -205,8 +205,8 @@ document.getElementById("tax-modal").addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTaxModal();});
 function dlChart(id,title){const c=document.getElementById(id);const a=document.createElement("a");
   a.download=title.replace(/[\\/]/g,"_")+".png";a.href=c.toDataURL("image/png");a.click();}
-const NAMES={social_financing:"社会融资规模增量",new_yuan_loans:"新增人民币贷款",household_loans_monthly:"居民贷款单月增减",m2_yoy:"M2 同比",phone_shipments:"国内手机出货量",sme_quarterly_revenue:"中小微季度营业额"};
-const UNITS={social_financing:"万亿元",new_yuan_loans:"亿元",household_loans_monthly:"亿元",m2_yoy:"%",phone_shipments:"万部",sme_quarterly_revenue:"万元/季度"};
+const NAMES={social_financing:"社会融资规模增量",new_yuan_loans:"新增人民币贷款",household_loans_monthly:"居民贷款单月增减",m2_yoy:"M2 同比",phone_shipments:"国内手机出货量",sme_quarterly_revenue:"中小微季度营业额",lpr_1y:"LPR（1年期）",retail_sales:"社会消费品零售总额同比",fixed_asset_investment:"固定资产投资累计同比",industrial_output:"规模以上工业增加值同比",fx_reserves:"外汇储备"};
+const UNITS={social_financing:"万亿元",new_yuan_loans:"亿元",household_loans_monthly:"亿元",m2_yoy:"%",phone_shipments:"万部",sme_quarterly_revenue:"万元/季度",lpr_1y:"%",retail_sales:"%",fixed_asset_investment:"%",industrial_output:"%",fx_reserves:"万亿美元"};
 
 async function loadJSON(p){const r=await fetch(p+"?v="+Date.now());if(!r.ok)throw new Error(p+" "+r.status);return r.json();}
 
