@@ -1,89 +1,97 @@
 {
-  "as_of": "2026-12-18",
-  "note": "与中美经济数据看板「重点数据监控」保持一致：任一指标新数据上板同轮同步本文件并推送；中方10:10/美方21:45检查后实时更新。",
-  "indicators": [
-    {
-      "key": "fx_reserves",
-      "name": "外汇储备",
-      "period": "2026-11",
-      "value": 3.3842,
-      "unit": "万亿美元",
-      "detail": "11月末跌破3.4万亿；黄金储备7894万盎司连续25个月增持；下一次约2027-01-07",
-      "series_file": "data/fx_reserves.json"
-    },
-    {
-      "key": "sme_quarterly_revenue",
-      "name": "中小微季度营业额",
-      "period": "2026Q3",
-      "value": 9.3,
-      "unit": "万元/季度",
-      "detail": "较2023Q3的14.2万累计降约35%，环比回升8.2%；下份季报约2027年1月底",
-      "series_file": "data/sme_quarterly_revenue.json"
-    },
-    {
-      "key": "jinghu_retail_sales",
-      "name": "京沪社零",
-      "period": "2026-11",
-      "value": null,
-      "unit": "亿元",
-      "detail": "上海11月1427.92亿元同比+4.8%结束七连负转正（1-11月累计15067.34亿元同比-1.0%）；北京11月约1140.4亿元同比-8.4%（1-11月累计12150亿元同比-2.7%）"
-    },
-    {
-      "key": "land_finance_revenue",
-      "name": "土地财政收入",
-      "period": "2026年1-11月",
-      "value": 2.26,
-      "unit": "万亿元",
-      "detail": "同比-22.5%；11月单月4031亿元；全年数据约2027年1月下旬发布"
-    },
-    {
-      "key": "tax_revenue",
-      "name": "全国税收收入",
-      "period": "2026年1-11月",
-      "value": 17.41,
-      "unit": "万亿元",
-      "detail": "同比+5.6%，完成度95.9%"
-    },
-    {
-      "key": "fiscal_total_revenue",
-      "name": "全国财政总收入",
-      "period": "2026年1-11月",
-      "value": 24.43,
-      "unit": "万亿元",
-      "detail": "同比约+1.5%；一般公共预算+政府性基金两本账合计"
-    },
-    {
-      "key": "fiscal_total_expenditure",
-      "name": "全国财政支出",
-      "period": "2026年1-11月",
-      "value": 33.03,
-      "unit": "万亿元",
-      "detail": "同比约-3.1%；一般公共25.03万亿+0.7%、基金8.00万亿-13.2%"
-    },
-    {
-      "key": "four_budget_gap",
-      "name": "四本账收支缺口（分账）",
-      "period": "2025",
-      "value": 7.14,
-      "unit": "万亿元",
-      "detail": "分账列示不相加：2025一般公共缺口7.14万亿、政府性基金缺口5.52万亿、国有资本经营结余0.59万亿（主要调入一般公共）、社保结余1.46万亿；2026预算缺口7.94/6.06万亿、结余0.51/1.27万亿"
-    },
-    {
-      "key": "phone_shipments",
-      "name": "国内手机出货量",
-      "period": "2026-11",
-      "value": 2090.3,
-      "unit": "万部",
-      "detail": "同比-30.7%，5G占比92.2%；前11月累计2.39亿部同比-15.2%"
-    },
-    {
-      "key": "household_loans_monthly",
-      "name": "居民贷款单月增减",
-      "period": "2026-11",
-      "value": -3400,
-      "unit": "亿元",
-      "detail": "短贷约-2300亿、中长贷-1157亿；连续五个月净偿还",
-      "series_file": "data/household_loans_monthly.json"
-    }
-  ]
+ "as_of": "2026-12-18",
+ "note": "与中美经济数据看板「重点数据监控」保持一致：任一指标新数据上板同轮同步本文件并推送；中方10:10/美方21:45检查后实时更新。",
+ "indicators": [
+  {
+   "key": "fx_reserves",
+   "name": "外汇储备",
+   "period": "2026-11",
+   "value": 3.3842,
+   "unit": "万亿美元",
+   "detail": "11月末跌破3.4万亿；黄金储备7894万盎司连续25个月增持；下一次约2027-01-07",
+   "series_file": "data/fx_reserves.json"
+  },
+  {
+   "key": "sme_quarterly_revenue",
+   "name": "中小微季度营业额",
+   "period": "2026Q3",
+   "value": 9.3,
+   "unit": "万元/季度",
+   "detail": "较2023Q3的14.2万累计降约35%，环比回升8.2%；下份季报约2027年1月底",
+   "series_file": "data/sme_quarterly_revenue.json"
+  },
+  {
+   "key": "jinghu_retail_sales",
+   "name": "京沪社零",
+   "period": "2026-11",
+   "value": null,
+   "unit": "亿元",
+   "detail": "上海11月1427.92亿元同比+4.8%结束七连负转正（1-11月累计15067.34亿元同比-1.0%）；北京11月约1140.4亿元同比-8.4%（1-11月累计12150亿元同比-2.7%）"
+  },
+  {
+   "key": "land_finance_revenue",
+   "name": "土地财政收入",
+   "period": "2026年1-11月",
+   "value": 2.26,
+   "unit": "万亿元",
+   "detail": "同比-22.5%；11月单月4031亿元；全年数据约2027年1月下旬发布"
+  },
+  {
+   "key": "tax_revenue",
+   "name": "全国税收收入",
+   "period": "2026年1-11月",
+   "value": 17.41,
+   "unit": "万亿元",
+   "detail": "同比+5.6%，完成度95.9%"
+  },
+  {
+   "key": "fiscal_total_revenue",
+   "name": "全国财政总收入",
+   "period": "2026年1-11月",
+   "value": 24.43,
+   "unit": "万亿元",
+   "detail": "同比约+1.5%；一般公共预算+政府性基金两本账合计"
+  },
+  {
+   "key": "fiscal_total_expenditure",
+   "name": "全国财政支出",
+   "period": "2026年1-11月",
+   "value": 33.03,
+   "unit": "万亿元",
+   "detail": "同比约-3.1%；一般公共25.03万亿+0.7%、基金8.00万亿-13.2%"
+  },
+  {
+   "key": "four_budget_gap",
+   "name": "四本账收支缺口（分账）",
+   "period": "2025",
+   "value": 7.14,
+   "unit": "万亿元",
+   "detail": "分账列示不相加：2025一般公共缺口7.14万亿、政府性基金缺口5.52万亿、国有资本经营结余0.59万亿（主要调入一般公共）、社保结余1.46万亿；2026预算缺口7.94/6.06万亿、结余0.51/1.27万亿"
+  },
+  {
+   "key": "phone_shipments",
+   "name": "国内手机出货量",
+   "period": "2026-11",
+   "value": 2090.3,
+   "unit": "万部",
+   "detail": "同比-30.7%，5G占比92.2%；前11月累计2.39亿部同比-15.2%"
+  },
+  {
+   "key": "household_loans_monthly",
+   "name": "居民贷款单月增减",
+   "period": "2026-11",
+   "value": -3400,
+   "unit": "亿元",
+   "detail": "短贷约-2300亿、中长贷-1157亿；连续五个月净偿还",
+   "series_file": "data/household_loans_monthly.json"
+  },
+  {
+   "key": "nonfinancial_debt",
+   "name": "非金融部门债务",
+   "period": "2026年二季度末",
+   "value": 436.9,
+   "unit": "万亿元",
+   "detail": "占GDP 303.8%；政府146.3（含城投）/企业209.7/居民80.9万亿，BIS口径"
+  }
+ ]
 }
