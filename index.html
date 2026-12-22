@@ -30,6 +30,7 @@
   td,th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
   th{color:var(--muted);font-weight:500}
   .foot{color:var(--muted);font-size:12px;line-height:1.8;margin-top:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}.tabs button{background:#21262d;color:#8b949e;border:1px solid #30363d;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:14px;min-height:38px}.tabs button.on{background:#1f6feb;color:#fff;border-color:#1f6feb;font-weight:700}
 .dl{float:right;background:#21262d;color:#58a6ff;border:1px solid #30363d;border-radius:6px;padding:2px 10px;cursor:pointer;font-size:13px}
   .tax-modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:50;align-items:center;justify-content:center;padding:16px}
 .tax-modal.open{display:flex}
@@ -203,7 +204,67 @@ document.getElementById("tax-close").addEventListener("click",closeTaxModal);
 document.getElementById("tax-modal").addEventListener("click",e=>{
   if(e.target.id==="tax-modal")closeTaxModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTaxModal();});
-function dlChart(id,title){const c=document.getElementById(id);const a=document.createElement("a");
+
+let debtTab="total",debtSnapshot=null,debtInd=null;
+function debtBg(ctx,W,H,title,sub){ctx.clearRect(0,0,W,H);ctx.fillStyle="#161b22";ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#e6edf3";ctx.font="bold 34px sans-serif";ctx.fillText(title,60,56);
+ ctx.fillStyle="#8b949e";ctx.font="23px sans-serif";ctx.fillText(sub,60,94);}
+function debtSource(ctx,W,H){ctx.fillStyle="#8b949e";ctx.font="22px sans-serif";
+ ctx.fillText("数据来源：国际清算银行 BIS 非金融部门信贷，2026Q2（2026-12-08更新）",60,H-28);}
+function drawDebtCountries(ctx,W,H,ind){debtBg(ctx,W,H,"主要国家债务占GDP比重 · 2026Q2","非金融部门总债务/GDP（%） · 政府段含广义政府，中国含城投估算");
+ const rows=ind.countries_gdp,padL=210,padR=150,top=158,bot=H-170,rh=(bot-top)/rows.length,max=380;
+ const x=v=>padL+(W-padL-padR)*v/max;
+ [0,100,200,300].forEach(v=>{ctx.strokeStyle="#30363d";ctx.beginPath();ctx.moveTo(x(v),top-14);ctx.lineTo(x(v),bot);ctx.stroke();
+  ctx.fillStyle="#8b949e";ctx.font="21px sans-serif";const t=v+"%";ctx.fillText(t,x(v)-ctx.measureText(t).width/2,top-24);});
+ rows.forEach((r,i)=>{const y=top+rh*i+5,bh=rh-12,china=r.name==="中国";
+  ctx.fillStyle=china?"#f85149":"#e6edf3";ctx.font=(china?"bold ":"")+"25px sans-serif";
+  ctx.fillText(r.name,padL-ctx.measureText(r.name).width-18,y+bh/2+9);
+  ctx.fillStyle="#e08a2e";ctx.fillRect(x(0),y,x(r.government)-x(0),bh);
+  ctx.fillStyle=china?"#c0392b":"#2e6da4";ctx.fillRect(x(r.government),y,x(r.total)-x(r.government),bh);
+  if(china){ctx.strokeStyle="#f85149";ctx.lineWidth=4;ctx.strokeRect(x(0),y,x(r.total)-x(0),bh);}
+  ctx.fillStyle="#111";ctx.font="bold 22px sans-serif";const g="政府 "+r.government.toFixed(1)+"%";
+  ctx.fillText(g,x(0)+14,y+bh/2+8);
+  ctx.fillStyle="#e6edf3";ctx.font="bold 25px sans-serif";ctx.fillText(r.total.toFixed(1)+"%",x(r.total)+16,y+bh/2+9);});
+ const ly=H-105;ctx.fillStyle="#e08a2e";ctx.fillRect(60,ly-26,44,30);
+ ctx.fillStyle="#e6edf3";ctx.font="bold 27px sans-serif";ctx.fillText("政府",118,ly);
+ ctx.fillStyle="#2e6da4";ctx.fillRect(270,ly-26,44,30);ctx.fillStyle="#e6edf3";ctx.fillText("企业+居民",328,ly);
+ ctx.fillStyle="#c0392b";ctx.fillRect(560,ly-26,44,30);ctx.strokeStyle="#f85149";ctx.lineWidth=3;ctx.strokeRect(560,ly-26,44,30);
+ ctx.fillStyle="#e6edf3";ctx.fillText("中国企业+居民",618,ly);debtSource(ctx,W,H);}
+function drawDebtForecast(ctx,W,H,ind){debtBg(ctx,W,H,"中国债务占比何时超日本 · 情景折线","非金融总债务/GDP（%） · 2026Q2中国303.8%、日本345.7%，差41.9个百分点 · 虚线为情景外推，非预测承诺");
+ const f=ind.china_japan_forecast,padL=110,padR=60,top=150,bot=H-190;
+ const x=yr=>padL+(W-padL-padR)*(yr-2016)/(2040-2016),y=v=>bot-(bot-top)*(v-200)/(420-200);
+ [200,250,300,350,400].forEach(v=>{ctx.strokeStyle="#30363d";ctx.beginPath();ctx.moveTo(padL,y(v));ctx.lineTo(W-padR,y(v));ctx.stroke();
+  ctx.fillStyle="#8b949e";ctx.font="21px sans-serif";ctx.fillText(v+"%",padL-72,y(v)+7);});
+ [2016,2021,2026,2030,2035,2040].forEach(yr=>{ctx.fillStyle="#8b949e";ctx.font="21px sans-serif";
+  const t=yr===2026?"2026Q2":String(yr);ctx.fillText(t,x(yr)-ctx.measureText(t).width/2,bot+38);});
+ const hist=f.history.map(p=>[parseFloat(p.period),p.china,p.japan]);
+ const line=(pts,c,dash,w)=>{ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=w||5;ctx.setLineDash(dash||[]);
+  pts.forEach((p,i)=>i?ctx.lineTo(x(p[0]),y(p[1])):ctx.moveTo(x(p[0]),y(p[1])));ctx.stroke();ctx.setLineDash([]);};
+ line(hist.map(p=>[p[0],p[1]]),"#f85149");line(hist.map(p=>[p[0],p[2]]),"#58a6ff");
+ hist.forEach(p=>{[["#f85149",p[1]],["#58a6ff",p[2]]].forEach(([c,v])=>{ctx.beginPath();ctx.fillStyle=c;ctx.arc(x(p[0]),y(v),8,0,7);ctx.fill();});});
+ ctx.font="bold 25px sans-serif";ctx.fillStyle="#f85149";ctx.fillText("中国 303.8%",x(2026.5)-190,y(303.8)+48);
+ ctx.fillStyle="#58a6ff";ctx.fillText("日本 345.7%",x(2026.5)-190,y(345.7)-24);
+ const cols=["#d29922","#3fb950","#8b949e"];
+ f.scenarios.forEach((s,i)=>{const c=cols[i];
+  const cp=s.crossover_year?[[2026.5,303.8],[s.crossover_year,s.crossover_value],[2040,s.china_2040]]:[[2026.5,303.8],[2040,s.china_2040]];
+  const jp=s.crossover_year?[[2026.5,345.7],[s.crossover_year,s.crossover_value],[2040,s.japan_2040]]:[[2026.5,345.7],[2040,s.japan_2040]];
+  line(cp,c,[12,9],4);line(jp,c,[3,8],4);
+  if(s.crossover_year){ctx.beginPath();ctx.fillStyle=c;ctx.arc(x(s.crossover_year),y(s.crossover_value),10,0,7);ctx.fill();
+   ctx.font="bold 25px sans-serif";ctx.fillText(s.name+" "+s.crossover_year+" 约"+s.crossover_value+"%",x(s.crossover_year)+18,y(s.crossover_value)+(i===0?42:-22));}
+  else{ctx.font="bold 25px sans-serif";ctx.fillStyle=c;ctx.fillText("稳杠杆 2037后/不超",x(2033),y(322));}});
+ const ly=H-105,items=[["#f85149","中国（历史实线）",[]],["#58a6ff","日本（历史实线）",[]],["#d29922","加速情景",[12,9]],["#3fb950","基准情景",[12,9]],["#8b949e","稳杠杆情景",[12,9]]];
+ let lx=60;ctx.font="bold 25px sans-serif";
+ items.forEach(([c,t,dash])=>{ctx.strokeStyle=c;ctx.lineWidth=6;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(lx,ly-9);ctx.lineTo(lx+54,ly-9);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#e6edf3";ctx.fillText(t,lx+66,ly);lx+=66+ctx.measureText(t).width+42;});
+ debtSource(ctx,W,H);}
+function setDebtTab(tab,btn){debtTab=tab;
+ document.querySelectorAll("#debt-tabs button").forEach(b=>b.classList.toggle("on",b===btn));
+ const cv=document.getElementById("nonfinancial_debt_annual-chart"),ctx=cv.getContext("2d");
+ if(tab==="total"&&debtSnapshot){const img=new Image();img.onload=()=>{ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0);};img.src=debtSnapshot;}
+ else if(tab==="countries")drawDebtCountries(ctx,cv.width,cv.height,debtInd);
+ else if(tab==="forecast")drawDebtForecast(ctx,cv.width,cv.height,debtInd);}
+
+function dlChart(id,title){if(id==="nonfinancial_debt_annual-chart")title+=" · "+({total:"总量与分部门",countries:"主要国家占GDP",forecast:"中日预测"}[debtTab]);const c=document.getElementById(id);const a=document.createElement("a");
   a.download=title.replace(/[\\/]/g,"_")+".png";a.href=c.toDataURL("image/png");a.click();}
 const NAMES={social_financing:"社会融资规模增量",new_yuan_loans:"新增人民币贷款",household_loans_monthly:"居民贷款单月增减",m2_yoy:"M2 同比",phone_shipments:"国内手机出货量",sme_quarterly_revenue:"中小微季度营业额",lpr_1y:"LPR（1年期）",retail_sales:"社会消费品零售总额同比",fixed_asset_investment:"固定资产投资累计同比",industrial_output:"规模以上工业增加值同比",fx_reserves:"外汇储备"};
 const UNITS={social_financing:"万亿元",new_yuan_loans:"亿元",household_loans_monthly:"亿元",m2_yoy:"%",phone_shipments:"万部",sme_quarterly_revenue:"万元/季度",lpr_1y:"%",retail_sales:"%",fixed_asset_investment:"%",industrial_output:"%",fx_reserves:"万亿美元"};
@@ -345,6 +406,7 @@ function drawChart(series){
         : last.value+' <small>'+ind.unit+" · "+(last.label||last.period)+"</small>";
       card.innerHTML="<h2>"+ind.name+' <button class="dl" onclick="dlChart(\''+ind.id+'-chart\',\''+ind.name+'\')">下载</button></h2><div class="meta">'+ind.source+"</div>"+
         '<div class="big">'+bigVal+"</div>"+
+        (ind.chart==="debt_bar_lines"?'<div class="tabs" id="debt-tabs" role="tablist"><button class="on" onclick="setDebtTab(\'total\',this)">总量与分部门</button><button onclick="setDebtTab(\'countries\',this)">主要国家</button><button onclick="setDebtTab(\'forecast\',this)">中日预测</button></div>':"")+
         '<canvas id="'+ind.id+'-chart" width="1800" height="'+(ind.chart==="debt_bar_lines"?1220:ind.chart==="four_budget_panels"?1040:520)+'"'+(ind.chart==="debt_bar_lines"?' style="height:auto"':"")+'></canvas><div class="meta">'+
         (Array.isArray(ind.notes)?ind.notes.join(" "):(ind.notes||""))+"</div>"+
         (ind.key_nodes?'<div class="meta" style="color:#f85149;font-weight:600">关键节点：'+ind.key_nodes+"</div>":"");
@@ -410,6 +472,9 @@ function drawChart(series){
             ctx.fillStyle=it.c;ctx.beginPath();ctx.arc(lx+26,ly-10,8,0,7);ctx.fill();}
           ctx.fillStyle="#e6edf3";ctx.font="bold 30px sans-serif";
           ctx.fillText(it.t,lx+72,ly);});
+        ctx.fillStyle="#8b949e";ctx.font="21px sans-serif";
+        ctx.fillText("数据来源：国际清算银行 BIS 非金融部门信贷，2026Q2（2026-12-08更新）",padL,H-18);
+        debtInd=ind;debtSnapshot=cv.toDataURL("image/png");
       }else if(ind.chart==="dual_line"){
         const vals=ind.series.flatMap(p=>[p.shanghai_yoy,p.beijing_yoy]).filter(v=>v!==null);
         let max=Math.max(...vals,2),min=Math.min(...vals,-2);
