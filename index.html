@@ -345,7 +345,7 @@ function drawChart(series){
         : last.value+' <small>'+ind.unit+" · "+(last.label||last.period)+"</small>";
       card.innerHTML="<h2>"+ind.name+' <button class="dl" onclick="dlChart(\''+ind.id+'-chart\',\''+ind.name+'\')">下载</button></h2><div class="meta">'+ind.source+"</div>"+
         '<div class="big">'+bigVal+"</div>"+
-        '<canvas id="'+ind.id+'-chart" width="1800" height="'+((ind.chart==="four_budget_panels"||ind.chart==="debt_bar_lines")?1040:520)+'"></canvas><div class="meta">'+
+        '<canvas id="'+ind.id+'-chart" width="1800" height="'+(ind.chart==="debt_bar_lines"?1220:ind.chart==="four_budget_panels"?1040:520)+'"'+(ind.chart==="debt_bar_lines"?' style="height:auto"':"")+'></canvas><div class="meta">'+
         (Array.isArray(ind.notes)?ind.notes.join(" "):(ind.notes||""))+"</div>"+
         (ind.key_nodes?'<div class="meta" style="color:#f85149;font-weight:600">关键节点：'+ind.key_nodes+"</div>":"");
       host.appendChild(card);
@@ -359,7 +359,7 @@ function drawChart(series){
         ctx.fillText(t,cx(i)-ctx.measureText(t).width/2,H-28);};
             if(ind.chart==="debt_bar_lines"){
         // 上：柱状总量；下：折线分部门（政府含城投/企业/居民）
-        const panels=[{t:"总量（柱状）",top:padT,bot:H/2-70},{t:"分部门（折线）",top:H/2+50,bot:H-padB}];
+        const panels=[{t:"总量（柱状）",top:padT,bot:470},{t:"分部门（折线）",top:590,bot:H-260}];
         const maxT=Math.max(...ind.series.map(p=>p.value))*1.15;
         const maxS=Math.max(...ind.series.flatMap(p=>[p.government,p.corporates,p.households]))*1.18;
         panels.forEach((pn,pi)=>{
@@ -376,7 +376,7 @@ function drawChart(series){
             [["2020","疫情刺激 271.4"],["2026","436.9 · 303.8%GDP"]].forEach(([per,t])=>{
               const i=ind.series.findIndex(p=>p.period===per);if(i<0)return;
               ctx.beginPath();ctx.arc(cx(i),y(ind.series[i].value),8,0,7);ctx.fill();
-              ctx.fillText(t,cx(i)-ctx.measureText(t).width/2,y(ind.series[i].value)-44);});
+              ctx.fillText(t,Math.min(cx(i)-ctx.measureText(t).width/2,W-padR-ctx.measureText(t).width),y(ind.series[i].value)-44);});
           }else{
             [["corporates","#e08a2e","非金融企业"],["government","#58a6ff","政府（含城投）"],["households","#3fb950","居民"]].forEach(([k,c,name],li)=>{
               ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=4;
@@ -384,7 +384,6 @@ function drawChart(series){
               ind.series.forEach((p,i)=>{ctx.beginPath();ctx.fillStyle=c;ctx.arc(cx(i),y(p[k]),6,0,7);ctx.fill();});
               const last=ind.series[ind.series.length-1];
               ctx.fillStyle=c;ctx.font="bold 22px sans-serif";
-              ctx.fillText("■ "+name+" "+last[k].toFixed(1),padL+230+li*430,pn.top-18);
               ctx.fillText(last[k].toFixed(1),cx(ind.series.length-1)-70,y(last[k])-16);});
             ctx.font="bold 23px sans-serif";ctx.fillStyle="#d29922";
             const i=ind.series.length-1;
@@ -394,6 +393,23 @@ function drawChart(series){
           ind.series.forEach((p,i)=>{ctx.fillStyle="#8b949e";ctx.font="20px sans-serif";
             const t=p.label||p.period;ctx.fillText(t,cx(i)-ctx.measureText(t).width/2,pn.bot+34);});
         });
+        // 完整图例画进画布底部，下载 PNG 时一并带上（折线颜色对应部门）
+        const dl=ind.series[ind.series.length-1];
+        const legend=[
+          {c:"#c0392b",bar:true,t:"总量 · "+dl.value.toFixed(1)+" 万亿元（2026Q2 红柱）"},
+          {c:"#e08a2e",t:"非金融企业 · "+dl.corporates.toFixed(1)+" 万亿元"},
+          {c:"#58a6ff",t:"政府（含城投）· "+dl.government.toFixed(1)+" 万亿元"},
+          {c:"#3fb950",t:"居民 · "+dl.households.toFixed(1)+" 万亿元"}];
+        ctx.strokeStyle="#30363d";ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(padL,H-190);ctx.lineTo(W-padR,H-190);ctx.stroke();
+        legend.forEach((it,i)=>{
+          const lx=padL+(i%2)*820,ly=H-128+Math.floor(i/2)*72;
+          if(it.bar){ctx.fillStyle=it.c;ctx.fillRect(lx,ly-26,44,30);}
+          else{ctx.strokeStyle=it.c;ctx.lineWidth=7;ctx.beginPath();
+            ctx.moveTo(lx,ly-10);ctx.lineTo(lx+52,ly-10);ctx.stroke();
+            ctx.fillStyle=it.c;ctx.beginPath();ctx.arc(lx+26,ly-10,8,0,7);ctx.fill();}
+          ctx.fillStyle="#e6edf3";ctx.font="bold 30px sans-serif";
+          ctx.fillText(it.t,lx+72,ly);});
       }else if(ind.chart==="dual_line"){
         const vals=ind.series.flatMap(p=>[p.shanghai_yoy,p.beijing_yoy]).filter(v=>v!==null);
         let max=Math.max(...vals,2),min=Math.min(...vals,-2);
