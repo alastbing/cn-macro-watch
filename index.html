@@ -345,7 +345,7 @@ function drawChart(series){
         : last.value+' <small>'+ind.unit+" · "+(last.label||last.period)+"</small>";
       card.innerHTML="<h2>"+ind.name+' <button class="dl" onclick="dlChart(\''+ind.id+'-chart\',\''+ind.name+'\')">下载</button></h2><div class="meta">'+ind.source+"</div>"+
         '<div class="big">'+bigVal+"</div>"+
-        '<canvas id="'+ind.id+'-chart" width="1800" height="'+(ind.chart==="four_budget_panels"?1040:520)+'"></canvas><div class="meta">'+
+        '<canvas id="'+ind.id+'-chart" width="1800" height="'+((ind.chart==="four_budget_panels"||ind.chart==="debt_bar_lines")?1040:520)+'"></canvas><div class="meta">'+
         (Array.isArray(ind.notes)?ind.notes.join(" "):(ind.notes||""))+"</div>"+
         (ind.key_nodes?'<div class="meta" style="color:#f85149;font-weight:600">关键节点：'+ind.key_nodes+"</div>":"");
       host.appendChild(card);
@@ -357,7 +357,44 @@ function drawChart(series){
       const label=(p,i)=>{ctx.fillStyle="#8b949e";
         const t=p.label||p.period;
         ctx.fillText(t,cx(i)-ctx.measureText(t).width/2,H-28);};
-      if(ind.chart==="dual_line"){
+            if(ind.chart==="debt_bar_lines"){
+        // 上：柱状总量；下：折线分部门（政府含城投/企业/居民）
+        const panels=[{t:"总量（柱状）",top:padT,bot:H/2-70},{t:"分部门（折线）",top:H/2+50,bot:H-padB}];
+        const maxT=Math.max(...ind.series.map(p=>p.value))*1.15;
+        const maxS=Math.max(...ind.series.flatMap(p=>[p.government,p.corporates,p.households]))*1.18;
+        panels.forEach((pn,pi)=>{
+          const max=pi?maxS:maxT, y=v=>pn.bot-(pn.bot-pn.top)*v/max;
+          ctx.font="bold 24px sans-serif";ctx.fillStyle="#e6edf3";ctx.fillText(pn.t,padL,pn.top-18);
+          [0,max/2].forEach(v=>{ctx.strokeStyle="#30363d";ctx.beginPath();ctx.moveTo(padL,y(v));ctx.lineTo(W-padR,y(v));ctx.stroke();
+            ctx.fillStyle="#8b949e";ctx.font="20px sans-serif";const t=v.toFixed(0);ctx.fillText(t,padL-ctx.measureText(t).width-8,y(v)+7);});
+          if(!pi){const bw=Math.min(slot*0.62,90);
+            ind.series.forEach((p,i)=>{ctx.fillStyle=p.partial?"#c0392b":"#2e6da4";
+              ctx.fillRect(cx(i)-bw/2,y(p.value),bw,y(0)-y(p.value));
+              ctx.fillStyle="#e6edf3";ctx.font="bold 20px sans-serif";const t=p.value.toFixed(1);
+              ctx.fillText(t,cx(i)-ctx.measureText(t).width/2,y(p.value)-10);});
+            ctx.font="bold 23px sans-serif";ctx.fillStyle="#d29922";
+            [["2020","疫情刺激 271.4"],["2026","436.9 · 303.8%GDP"]].forEach(([per,t])=>{
+              const i=ind.series.findIndex(p=>p.period===per);if(i<0)return;
+              ctx.beginPath();ctx.arc(cx(i),y(ind.series[i].value),8,0,7);ctx.fill();
+              ctx.fillText(t,cx(i)-ctx.measureText(t).width/2,y(ind.series[i].value)-44);});
+          }else{
+            [["corporates","#e08a2e","非金融企业"],["government","#58a6ff","政府（含城投）"],["households","#3fb950","居民"]].forEach(([k,c,name],li)=>{
+              ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=4;
+              ind.series.forEach((p,i)=>{i?ctx.lineTo(cx(i),y(p[k])):ctx.moveTo(cx(i),y(p[k]));});ctx.stroke();
+              ind.series.forEach((p,i)=>{ctx.beginPath();ctx.fillStyle=c;ctx.arc(cx(i),y(p[k]),6,0,7);ctx.fill();});
+              const last=ind.series[ind.series.length-1];
+              ctx.fillStyle=c;ctx.font="bold 22px sans-serif";
+              ctx.fillText("■ "+name+" "+last[k].toFixed(1),padL+230+li*430,pn.top-18);
+              ctx.fillText(last[k].toFixed(1),cx(ind.series.length-1)-70,y(last[k])-16);});
+            ctx.font="bold 23px sans-serif";ctx.fillStyle="#d29922";
+            const i=ind.series.length-1;
+            ctx.beginPath();ctx.arc(cx(i),y(ind.series[i].households),8,0,7);ctx.fill();
+            ctx.fillText("居民见顶回落 80.9",cx(i)-300,y(ind.series[i].households)+52);
+          }
+          ind.series.forEach((p,i)=>{ctx.fillStyle="#8b949e";ctx.font="20px sans-serif";
+            const t=p.label||p.period;ctx.fillText(t,cx(i)-ctx.measureText(t).width/2,pn.bot+34);});
+        });
+      }else if(ind.chart==="dual_line"){
         const vals=ind.series.flatMap(p=>[p.shanghai_yoy,p.beijing_yoy]).filter(v=>v!==null);
         let max=Math.max(...vals,2),min=Math.min(...vals,-2);
         const y=v=>padT+(H-padT-padB)*(1-(v-min)/(max-min));
