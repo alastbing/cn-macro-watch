@@ -55,8 +55,8 @@ python -m cn_macro_watch timeline
 - 法拍房挂拍量：中指研究院 CREIS 口径（355城、全部物业类型、同一标的物跨平台跨拍次剔重计1件），住宅约占一半，法拍不等于断供；2023年79.6万套为初版口径（后修订77.5万套），当年柱为1–11月新上拍、未满年度与全年不可比；2017–2020年无同口径可信序列，不拼接。随中指法拍月报每月更新当年柱。
 - Foreclosure listings use the China Index Academy (CREIS) definition: 355 cities, all property types, each asset counted once across platforms and auction rounds; residential is about half, and judicial auction does not equal mortgage default. The current-year bar is year-to-date new listings and is not comparable with full years; updated monthly with the CREIS report.
 
-- 非金融部门债务：BIS 非金融部门信贷口径，上图柱状总量、下图折线分部门（政府为广义政府含城投估算、企业已剔除城投、居民），历年年末＋最新季度末；2026Q2 总量 436.9 万亿元、占 GDP 303.8%。BIS 每季更新后同步。
-- Non-financial sector debt uses the BIS total-credit definition: bars for the total, lines by sector (general government includes estimated LGFV debt; corporates exclude it; households), year-end plus latest quarter-end; 436.9 trillion yuan in 2026Q2, 303.8% of GDP.
+- 非金融部门债务：BIS 非金融部门信贷口径，卡内三页签：总量与分部门（上柱状总量、下折线分部门，政府为广义政府含城投估算、企业已剔除城投、居民）｜主要国家债务占 GDP（BIS 2026Q2，政府橙段）｜中国超日本预测折线（三情景虚线为外推，非预测承诺）；历年年末＋最新季度末，2026Q2 总量 436.9 万亿元、占 GDP 303.8%。下载 PNG 带图例。BIS 每季更新后同步。
+- Non-financial sector debt uses the BIS total-credit definition: three in-card tabs: total & sectors (bars for the total, lines by sector; general government includes estimated LGFV debt, corporates exclude it) | major countries' debt-to-GDP (BIS 2026Q2, government in orange) | China-vs-Japan crossover scenario lines (dashed extrapolations, not a forecast promise); year-end plus latest quarter-end, 436.9 trillion yuan in 2026Q2, 303.8% of GDP. PNG downloads include legends.
 
 ## 更新策略 / Update strategy
 
